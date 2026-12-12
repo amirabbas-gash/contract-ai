@@ -92,11 +92,12 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 - [Public GitHub source](https://github.com/amirabbas-gash/contract-ai)
 - [Colab T4 evaluation notebook](https://colab.research.google.com/drive/1SPPKfka4oBTh1TjK6zXYQrBs2X3-8csM)
 
-**Status:** The source is published on GitHub. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account, so the deployment targets Modal. The local Docker build could not complete the base-image pull.
+**Status:** The source is published on GitHub. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account, so the deployment targets Modal. The Docker image built successfully on Modal. Modal rejected GPU deployment because the workspace has no payment method on file.
 
 1. Authenticate the official Modal CLI against a workspace with GPU access using `modal setup`. Set the measured `CONTRACT_*` environment variables before deploying. The default target is a single T4 with a cached model volume and scale-to-zero after 60 idle seconds. `CONTRACT_MODAL_GPU` overrides the GPU type. [Modal GPU configuration](https://modal.com/docs/guide/gpu)
 
    ```bash
+   python -m pip install modal==1.7.0
    modal deploy modal_deploy.py
    ```
 
