@@ -21,5 +21,4 @@ COPY --chown=user:user benchmarks benchmarks
 COPY --chown=user:user tests tests
 USER user
 RUN python -m benchmarks.dataset
-EXPOSE 7860
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
