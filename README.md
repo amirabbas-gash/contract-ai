@@ -30,7 +30,7 @@ The current default is provisional. The model cards do not establish Persian OCR
 
 ## Run and test
 
-**Colab.** Open [colab_demo.ipynb](colab_demo.ipynb), select a GPU runtime and run all cells. Set `REPO_URL` for a GitHub clone or upload a ZIP of the source. It installs pinned dependencies, generates the synthetic corpus, downloads pinned weights, runs real GPU smoke tests, benchmarks five configurations, and starts the mounted app. The notebook ranks configurations by field F1, extraction success and P95, and uses the paired image metrics to choose a vision path. Its optional Gradio share URL expires with the runtime.
+**Colab.** Open [colab_demo.ipynb](colab_demo.ipynb), select a GPU runtime and run all cells. The notebook clones the public GitHub repository by default. Clear `REPO_URL` to upload a source ZIP instead. It installs pinned dependencies, generates the synthetic corpus, downloads pinned weights, runs real GPU smoke tests, benchmarks five configurations, and starts the mounted app. The notebook ranks configurations by field F1, extraction success and P95, and uses the paired image metrics to choose a vision path. Its optional Gradio share URL expires with the runtime.
 
 **Docker on a CUDA host.** Use Docker with the NVIDIA Container Toolkit and a driver compatible with CUDA 12.6.
 
@@ -92,23 +92,22 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 - [Public GitHub source](https://github.com/amirabbas-gash/contract-ai)
 - [Colab T4 evaluation notebook](https://colab.research.google.com/drive/1SPPKfka4oBTh1TjK6zXYQrBs2X3-8csM)
 
-**Status:** The source is being published to the public GitHub repository. Colab assigned a T4 for development. The public Docker Space requires paid hardware access on the connected Hugging Face account. The local Docker build could not complete the base-image pull.
+**Status:** The source is published on GitHub. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account, so the deployment targets Modal. The local Docker build could not complete the base-image pull.
 
-1. Publish the project to a public GitHub repository under the intended account. From a Git-enabled checkout run `git init -b main`, `git add .`, `git commit -m "Implement Persian contract extraction"` and `gh repo create OWNER/REPO --public --source=. --remote=origin --push` after authenticating GitHub CLI. Review the files for secrets before publishing. The repository can also be created in GitHub and pushed using Git.
-2. In [Hugging Face New Space](https://huggingface.co/new-space), create a **public Docker Space**. Assign an NVIDIA GPU in **Settings → Hardware**. The first target for validation is a T4 or equivalent, with a larger GPU if measured memory or latency calls for it. Configure the measured `CONTRACT_*` settings and `CONTRACT_SOURCE_URL`. If persistent storage is attached, set `HF_HOME=/data/huggingface`. Push the same commit using a Hugging Face write credential from a secure credential store. [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker), [Space GPU hardware](https://huggingface.co/docs/hub/spaces-gpus)
-
-   ```bash
-   git remote add space https://huggingface.co/spaces/OWNER/SPACE
-   git push space main
-   ```
-
-3. Open the public application URL displayed by the Space. Check the Persian UI, native and scanned document extraction, Persian WAV and microphone transcription, automatic field fill, manual edits on repeat extraction, and invalid-file messages using sample data. Run the HTTP benchmark from a client with access to the site. Check that load counts are stable, valid document/audio calls produce fields, invalid cases return their expected status, and peak GPU memory stays below the reported VRAM.
+1. Authenticate the official Modal CLI against a workspace with GPU access using `modal setup`. Set the measured `CONTRACT_*` environment variables before deploying. The default target is a single T4 with a cached model volume and scale-to-zero after 60 idle seconds. `CONTRACT_MODAL_GPU` overrides the GPU type. [Modal GPU configuration](https://modal.com/docs/guide/gpu)
 
    ```bash
-   python -m benchmarks.run --url "$SPACE_URL" --repeats 3 --output deployment.json
+   modal deploy modal_deploy.py
    ```
 
-4. Publish the verified GitHub and Space URLs in this README and summarize the resulting Colab and deployment reports separately. If the Space is blocked by hardware access, use the same container on a funded RunPod or Modal GPU with a durable HTTPS endpoint.
+2. Open the HTTPS URL printed by Modal. Check native and scanned documents, Persian WAV and microphone transcription, automatic field fill, manual edits on repeat extraction, and invalid-file messages using sample data.
+3. Run the endpoint benchmark and verify valid documents and audio produced fields, invalid cases returned the expected status, load counts stayed stable during repeated requests, and peak GPU memory stayed below the reported VRAM.
+
+   ```bash
+   python -m benchmarks.run --url "$PUBLIC_APP_URL" --repeats 3 --output deployment.json
+   ```
+
+The same Dockerfile also supports a public Hugging Face Docker Space with dedicated GPU hardware if available. Its startup port is 7860. Configure `CONTRACT_SOURCE_URL` and the measured `CONTRACT_*` settings, then push the GitHub revision to the Space. [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)
 
 The public demo is for synthetic, noncommercial evaluation. Model weights stay in the model cache. Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. PyMuPDF is distributed under AGPL or commercial terms. Make corresponding source available for public hosting under the applicable license. [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)
 
