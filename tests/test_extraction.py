@@ -1,0 +1,63 @@
+import pytest
+from pydantic import ValidationError
+
+from app.schemas import Contract, Money, normalize
+from app.extraction import decode
+
+
+def test_persian_and_arabic_digits_and_letters():
+    assert normalize("كيان ۱۲٣٤") == "کیان 1234"
+
+
+def test_money_preserves_currency_and_exact_value():
+    assert Money(amount="۱٬۲۵۰٫۵۰", currency="تومان").model_dump() == {
+        "amount": "1250.5",
+        "currency": "toman",
+    }
+    assert Money(amount="250", currency="﷼").currency == "rial"
+    with pytest.raises(ValidationError):
+        Money(amount="1,2", currency="rial")
+
+
+def test_nullable_and_strict_identifiers():
+    assert all(value is None for value in Contract().model_dump().values())
+    assert Contract(lessor_national_id="۰۰۱۲۳۴۵۶۷۸").lessor_national_id == "0012345678"
+    with pytest.raises(ValidationError):
+        Contract(lessor_national_id=12345678)
+
+
+def test_refuse_duplicate_json_keys_and_extra_fields():
+    with pytest.raises(ValueError):
+        decode('{"fields":{"project_name":"a","project_name":"b"}}')
+    with pytest.raises(ValidationError):
+        decode('{"fields":{"unexpected":1}}')
+
+
+def test_conflicts_force_null_and_warn():
+    item = decode('{"fields":{"project_name":"الف"},"conflicts":["project_name"]}')
+    assert item.fields.project_name is None
+    assert item.conflicts == ["project_name"]
+
+
+def test_malformed_model_is_retried_once_and_raw_never_echoed():
+    from app.extraction import extract
+    from app.schemas import InputError
+
+    class InvalidRuntime:
+        def generate(self, *args, **kwargs):
+            return "not JSON", 2
+
+    metrics = {}
+    with pytest.raises(InputError, match="دو تلاش"):
+        extract(InvalidRuntime(), "متن آزمایشی", metrics)
+    assert metrics["json_attempts"] == 2
+    assert metrics["json_final_valid"] == 0
+
+
+def test_money_without_currency_evidence_is_left_blank():
+    from app.extraction import check_currency_evidence
+
+    output = decode('{"fields":{"unit_price":{"amount":"100","currency":"toman"}}}')
+    output = check_currency_evidence(output, "قیمت هر سرویس: ۱۰۰")
+    assert output.fields.unit_price is None
+    assert output.conflicts == ["unit_price"]
