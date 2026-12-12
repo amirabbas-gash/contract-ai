@@ -23,10 +23,10 @@ image = modal.Image.from_dockerfile(ROOT / "Dockerfile", context_dir=ROOT).env(
     }
 )
 cache = modal.Volume.from_name("contract-ai-weights", create_if_missing=True)
-deployment = modal.App("contract-ai")
+app = modal.App("contract-ai")
 
 
-@deployment.function(
+@app.function(
     image=image,
     gpu=os.getenv("CONTRACT_MODAL_GPU", "T4"),
     cpu=2,
@@ -40,6 +40,6 @@ deployment = modal.App("contract-ai")
 @modal.concurrent(max_inputs=12)
 @modal.asgi_app(label="contract-ai")
 def web():
-    from app.main import app
+    from app.main import app as fastapi_app
 
-    return app
+    return fastapi_app
