@@ -8,10 +8,9 @@ ENV CONTRACT_DEVICE=cpu \
     HF_HOME=/home/user/.cache/huggingface \
     HF_HUB_CACHE=/home/user/.cache/huggingface/hub \
     XDG_CACHE_HOME=/home/user/.cache \
-    GRADIO_TEMP_DIR=/tmp/gradio \
+    GRADIO_TEMP_DIR=/home/user/gradio \
     GRADIO_ANALYTICS_ENABLED=False
 
-# Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     libglib2.0-0 \
@@ -23,17 +22,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
-# Create non-root user and writable cache directories
 RUN useradd --create-home --uid 1000 user \
     && mkdir -p /home/user/.cache/huggingface/hub \
-    && mkdir -p /tmp/gradio \
-    && chown -R user:user /home/user /tmp/gradio
+    && mkdir -p /home/user/gradio/vibe_edit_history \
+    && chown -R 1000:1000 /home/user \
+    && chmod -R u+rwX /home/user
 
 WORKDIR /app
 
 COPY requirements-cpu.txt .
 
-# Install Python dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential cmake \
     && CMAKE_BUILD_PARALLEL_LEVEL=2 \
@@ -42,16 +40,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get purge -y --auto-remove build-essential cmake \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --chown=user:user app app
-COPY --chown=user:user benchmarks benchmarks
+COPY --chown=1000:1000 app app
+COPY --chown=1000:1000 benchmarks benchmarks
 
-USER user
+USER 1000:1000
 
-# Verify runtime dependencies and permissions
 RUN tesseract --version \
-    && tesseract --list-langs \
     && tesseract --list-langs | grep -x fas \
-    && test -w "$HF_HUB_CACHE"
+    && test -w "$HF_HUB_CACHE" \
+    && test -w "$GRADIO_TEMP_DIR"
 
 RUN python -m benchmarks.dataset
 
