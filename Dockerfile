@@ -54,4 +54,4 @@ RUN python -m benchmarks.dataset
 
 EXPOSE 8080
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["sh", "-c", "id && ls -ld /home/user /home/user/.cache /home/user/gradio /tmp && printenv GRADIO_TEMP_DIR && uvicorn app.main:app --host 0.0.0.0 --port 8080"]
