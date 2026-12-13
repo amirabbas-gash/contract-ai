@@ -63,6 +63,31 @@ def test_money_without_currency_evidence_is_left_blank():
     assert output.conflicts == ["unit_price"]
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "مبلغ کل قرارداد: ۲۰٬۰۰۰٬۰۰۰\n تومان\nمبلغ کل قرارداد: ۲۵٬۰۰۰٬۰۰۰ تومان",
+        "مبلغ کل قرارداد: ۲۵٬۰۰۰٬۰۰۰ ریال\nقیمت هر سرویس: ۱۰۰ تومان",
+        "مبلغ کل قرارداد: ۲۵٬۰۰۰٬۰۰۰\nقیمت هر سرویس: ۱۰۰ تومان",
+    ],
+)
+def test_labeled_money_requires_consistent_local_evidence(source):
+    from app.extraction import check_currency_evidence
+
+    output = decode('{"fields":{"total_contract_amount":{"amount":"25000000","currency":"toman"}}}')
+    result = check_currency_evidence(output, source)
+    assert result.fields.total_contract_amount is None
+    assert result.conflicts == ["total_contract_amount"]
+
+
+def test_labeled_money_accepts_units_wrapped_to_the_next_line():
+    from app.extraction import check_currency_evidence
+
+    output = decode('{"fields":{"total_contract_amount":{"amount":"25000000","currency":"toman"}}}')
+    result = check_currency_evidence(output, "مبلغ کل قرارداد: ۲۵٬۰۰۰٬۰۰۰\n تومان")
+    assert result.fields.total_contract_amount == Money(amount="25000000", currency="toman")
+
+
 def test_accepts_a_single_json_markdown_fence():
     assert decode('```json\n{"fields":{"project_name":"بهار"}}\n```').fields.project_name == "بهار"
     with pytest.raises(ValueError):

@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True, help="Public HTTPS URL of the Gradio Space")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fixture-dir", type=Path, default=ROOT)
     parser.add_argument("--sample", choices=SAMPLES, action="append")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument(
@@ -33,7 +34,7 @@ def main():
     if args.audio_project_fixture and not args.audio_project_fixture.is_file():
         parser.error("--audio-project-fixture must point to a readable WAV")
 
-    cases = {item["file"]: item for item in json.loads((ROOT / "manifest.json").read_text())}
+    cases = {item["file"]: item for item in json.loads((args.fixture_dir / "manifest.json").read_text())}
     origin = args.url.rstrip("/")
     config = httpx.get(f"{origin}/config", timeout=30, follow_redirects=True)
     config.raise_for_status()
@@ -51,7 +52,7 @@ def main():
 
     def invoke(kind, filename, data, direct):
         fixture = args.audio_project_fixture if filename == "audio-project.wav" else None
-        path = fixture or ROOT / filename
+        path = fixture or args.fixture_dir / filename
         inputs = [handle_file(str(path))]
         if kind == "audio":
             inputs.append(None)
@@ -79,7 +80,7 @@ def main():
     for _ in range(args.repeats):
         for name in selected:
             try:
-                row = row_for(invoke, ROOT, cases[name])
+                row = row_for(invoke, args.fixture_dir, cases[name])
                 row.update(observed)
                 rows.append(row)
                 print(name, row["status"], round(row["end_to_end_ms"]), "ms", flush=True)

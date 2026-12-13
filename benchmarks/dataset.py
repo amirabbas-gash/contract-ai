@@ -92,14 +92,22 @@ def native_pdf(lines):
     with pymupdf.open() as pdf:
         page = pdf.new_page(width=595, height=842)
         body = "".join(f"<p>{html.escape(line)}</p>" for line in lines)
+        dejavu = Path("/usr/share/fonts/truetype/dejavu")
+        css = "h1 { font-size: 19pt } p { font-size: 13pt; margin: 3pt 0; line-height: 1.15; }"
+        archive = None
+        if (dejavu / "DejaVuSans.ttf").is_file():
+            css += "@font-face { font-family: Fixture; src: url(DejaVuSans.ttf); } * { font-family: Fixture; }"
+            archive = pymupdf.Archive(str(dejavu))
         spare, _ = page.insert_htmlbox(
             pymupdf.Rect(34, 30, 561, 812),
             f'<div dir="rtl"><h1>{HEADER}</h1>{body}</div>',
-            css="h1 { font-size: 19pt } p { font-size: 13pt; margin: 3pt 0; line-height: 1.15; }",
+            css=css,
+            archive=archive,
         )
         if spare < 0:
             raise RuntimeError("Synthetic form does not fit the page")
-        return pdf.tobytes()
+        pdf.subset_fonts()
+        return pdf.tobytes(garbage=4, deflate=True)
 
 
 def raster(pdf_bytes):

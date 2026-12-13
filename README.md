@@ -68,7 +68,7 @@ Responses include `status`, `raw_text`, `fields`, `missing_fields`, `warnings`, 
 
 ## Benchmarks
 
-Install `espeak-ng` to generate the audio fixtures. The corpus contains a native Persian form, ambiguous/missing fields, a mixed PDF, a scan, clean and degraded images, two synthesized Persian speech recordings and invalid uploads. You can inspect the fixtures and ground truth in `benchmarks/dataset.py`.
+Install `espeak-ng` and `fonts-dejavu-core` to reproduce the fixtures in Colab or Linux. The corpus contains a native Persian form, ambiguous/missing fields, a mixed PDF, a scan, clean and degraded images, two synthesized Persian speech recordings and invalid uploads. You can inspect the fixtures and ground truth in `benchmarks/dataset.py`.
 
 ```bash
 python -m benchmarks.dataset
@@ -83,9 +83,9 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 
 | Environment | Measured results |
 | --- | --- |
-| Local CPU | 28 tests passed using mocked inference and a real JSON grammar parser. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
+| Local CPU | 32 tests passed using mocked inference and a real JSON grammar parser. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
 | Colab GPU | Unmeasured. Use the notebook to produce the `colab-*.json` reports and select the configuration. |
-| Independent deployment | Unmeasured. Run the HTTP benchmark below after Space deployment. |
+| Docker GPU deployment | Unmeasured. Run the FastAPI benchmark after deployment on a dedicated GPU. |
 
 ## Independent deployment and verification
 
@@ -122,6 +122,13 @@ Run the public smoke benchmark after generating the synthetic fixtures. It recor
 
 ```bash
 python -m benchmarks.space_smoke --url https://khodeamirabbas-contract-ai.hf.space --repeats 3 --output deployment-zerogpu.json
+```
+
+The live audio check uses a local Piper reading of the same `audio-project.wav` reference text. To reproduce it, install `piper-tts==1.4.2`, download the ONNX voice and its JSON configuration from revision `ad9dd85`, then pass the WAV as `--audio-project-fixture audio-project.wav` to the smoke script. [Mana Persian Piper voice, MIT license](https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/tree/ad9dd85)
+
+```bash
+hf download MahtaFetrat/Mana-Persian-Piper fa_IR-mana-medium.onnx fa_IR-mana-medium.onnx.json --revision ad9dd85 --local-dir persian-tts
+python -m piper -m persian-tts/fa_IR-mana-medium.onnx -f audio-project.wav -- 'این قرارداد سرویس ایاب و ذهاب کارکنان است. نام پروژه ناوگان بهار است. نام خودرو ون است.'
 ```
 
 The public demo is for synthetic, noncommercial evaluation. Model weights stay in the model cache. Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. PyMuPDF is distributed under AGPL or commercial terms. Make corresponding source available for public hosting under the applicable license. [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)
