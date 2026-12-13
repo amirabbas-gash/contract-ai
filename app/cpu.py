@@ -21,6 +21,11 @@ class CpuRuntime(Runtime):
     def __init__(self, settings):
         super().__init__(replace(settings, text_backend="separate", vision_pipeline="ocr"))
         self.threads = min(4, os.cpu_count() or 1)
+        self.response_schema = generation_schema(include_transcript=False)
+        # llama.cpp expands long bounded string repetitions into nested grammar rules.
+        for field in self.response_schema["$defs"]["Contract"]["properties"].values():
+            for variant in field.get("anyOf", (field,)):
+                variant.pop("maxLength", None)
 
     def _initialize(self):
         self.hardware.update(name="CPU", threads=self.threads, speech_compute="int8")
@@ -101,9 +106,6 @@ class CpuRuntime(Runtime):
             messages=[{"role": "system", "content": system}, {"role": "user", "content": source}],
             temperature=0,
             max_tokens=max_tokens,
-            response_format={
-                "type": "json_object",
-                "schema": generation_schema(include_transcript=False),
-            },
+            response_format={"type": "json_object", "schema": self.response_schema},
         )
         return response["choices"][0]["message"]["content"] or "", response["usage"]["completion_tokens"]

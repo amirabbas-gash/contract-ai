@@ -49,3 +49,15 @@ def test_cpu_ocr_timeout_is_a_processing_error(monkeypatch):
     with pytest.raises(InputError) as error:
         runtime.generate("", "", image=Image.new("RGB", (16, 16)), max_tokens=8)
     assert error.value.code == "ocr_timeout"
+
+
+def test_cpu_grammar_leaves_large_string_bounds_to_validation():
+    from app.cpu import CpuRuntime
+    from app.extraction import decode
+
+    schema = CpuRuntime(Settings(device="cpu")).response_schema
+    fields = schema["$defs"]["Contract"]["properties"]
+    assert fields["project_name"]["anyOf"][0] == {"minLength": 1, "type": "string"}
+    assert fields["lessor_national_id"]["anyOf"][0]["pattern"] == r"^[0-9]{10}$"
+    with pytest.raises(ValueError):
+        decode('{"fields":{"project_name":"' + "ب" * 1501 + '"}}')
