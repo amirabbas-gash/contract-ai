@@ -1,13 +1,15 @@
 """Local-model runtime for the CPU presentation container."""
 
 import io
+import json
 import os
 import shutil
 import subprocess
 from dataclasses import replace
+from copy import deepcopy
 
 from app.runtime import Runtime
-from app.schemas import InputError, generation_schema
+from app.schemas import LABELS, InputError, generation_schema, normalize
 
 CPU_TEXT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
 CPU_TEXT_REVISION = "91cad51"
@@ -77,6 +79,17 @@ class CpuRuntime(Runtime):
             model_path, device="cpu", compute_type="int8", cpu_threads=self.threads, num_workers=1
         )
 
+    def schema_for_source(self, text):
+        source = " ".join(normalize(text).split())
+        keys = [key for key, label in LABELS.items() if normalize(label) in source]
+        if not keys:
+            return None
+        schema = deepcopy(self.response_schema)
+        contract = schema["$defs"]["Contract"]
+        contract["properties"] = {key: contract["properties"][key] for key in keys}
+        schema["properties"]["conflicts"]["items"]["enum"] = keys
+        return schema
+
     def generate(self, system, source, *, image=None, max_tokens, structured=False):
         if image is not None:
             executable = self._get("vision")
@@ -97,6 +110,11 @@ class CpuRuntime(Runtime):
                     raise InputError("ocr_failed", "خواندن متن تصویر ناموفق بود.", 502) from error
             return output.stdout.decode("utf-8").strip(), 0
 
+        schema = self.response_schema
+        if source.startswith('{"source_text":'):
+            schema = self.schema_for_source(json.loads(source)["source_text"])
+            if schema is None:
+                return '{"fields":{},"conflicts":[]}', 0
         model = self._get("text")
         source = source.replace("<|", "‹|")
         max_tokens = min(max_tokens, 640)
@@ -106,6 +124,6 @@ class CpuRuntime(Runtime):
             messages=[{"role": "system", "content": system}, {"role": "user", "content": source}],
             temperature=0,
             max_tokens=max_tokens,
-            response_format={"type": "json_object", "schema": self.response_schema},
+            response_format={"type": "json_object", "schema": schema},
         )
         return response["choices"][0]["message"]["content"] or "", response["usage"]["completion_tokens"]

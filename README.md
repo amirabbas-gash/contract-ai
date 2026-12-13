@@ -102,9 +102,9 @@ docker run --name contract-ai --restart unless-stopped -p 7860:7860 \
   -v contract-ai-cpu-models:/home/user/.cache/huggingface contract-ai:cpu
 ```
 
-In a free Lightning AI CPU Studio, expose port `7860` using the Port Viewer with public visibility. Check `/ready` before testing the public link from a signed-out client. Free Studios have a four-hour restart limit. [Lightning AI public ports](https://lightning.ai/docs/platform/build/ai-studio/deploy-on-public-ports) · [Free Studio limits](https://platform.lightning.ai/pricing)
+In a free Lightning AI CPU Studio, expose port `7860` using the Port Viewer with public visibility and Auto-start. Use the Studio's `~/.lightning_studio/on_start.sh` to start the container after wake-up. Check `/ready` before testing the public link from a signed-out client. Free Studios have a four-hour restart limit. [Lightning AI public ports](https://lightning.ai/docs/platform/build/ai-studio/deploy-on-public-ports) · [On-start actions](https://lightning.ai/docs/platform/build/ai-studio/on-start-actions) · [Free Studio limits](https://platform.lightning.ai/pricing)
 
-Local CPU component checks on synthetic inputs populated all three expected native and scanned PDF fields and flagged both uncertain prices. Processing took about 9 ms for the native PDF and 226 ms for the scan. The two 7–8 second audio clips took about 16 seconds each to transcribe. The transcripts preserved a clearly spoken rental amount and included spelling mistakes. Public CPU deployment and its latency are pending.
+In a local CPU smoke run with two requests per case, median end-to-end processing was 10 ms for a native PDF, 264 ms for a scan, and 25.5 s for Persian audio. The scan matched all three reference fields. The native PDF had a vehicle-name spacing difference, and the audio fields were incomplete or inaccurate across the two runs. Both corrupt PDF requests were rejected. Exact field F1 was 0.73 across these three synthetic input types. Startup took 26.6 s with cached weights, and peak process RSS was 3.04 GiB. Free-host latency is pending. [CPU smoke data](benchmarks/cpu-smoke.json)
 
 ### Dedicated GPU container
 

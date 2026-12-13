@@ -61,3 +61,16 @@ def test_cpu_grammar_leaves_large_string_bounds_to_validation():
     assert fields["lessor_national_id"]["anyOf"][0]["pattern"] == r"^[0-9]{10}$"
     with pytest.raises(ValueError):
         decode('{"fields":{"project_name":"' + "ب" * 1501 + '"}}')
+
+
+def test_cpu_grammar_only_allows_fields_with_source_labels():
+    from app.cpu import CpuRuntime
+
+    cpu = CpuRuntime(Settings(device="cpu"))
+    schema = cpu.schema_for_source("نام پروژه بهار است و اجاره ماهانه هشت میلیون تومان است.")
+    assert set(schema["$defs"]["Contract"]["properties"]) == {"project_name", "monthly_rental_amount"}
+    assert set(schema["properties"]["conflicts"]["items"]["enum"]) == {
+        "project_name",
+        "monthly_rental_amount",
+    }
+    assert cpu.schema_for_source("متن نامرتبط") is None

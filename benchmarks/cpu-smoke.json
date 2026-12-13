@@ -1,0 +1,2647 @@
+{
+  "measured": true,
+  "configuration": "current",
+  "settings": {
+    "quantization": "auto",
+    "text_backend": "separate",
+    "speech_compute": "auto",
+    "beam": 1,
+    "vision_pipeline": "ocr",
+    "device": "cpu"
+  },
+  "hardware": {
+    "name": "CPU",
+    "threads": 4,
+    "speech_compute": "int8"
+  },
+  "startup_ms": 26641.075380000075,
+  "model_load_ms": {
+    "vision": 14.179529000102775,
+    "text": 7793.042864000199,
+    "speech": 1583.957790000568
+  },
+  "model_warmup_ms": {
+    "vision": 23.307536000174878,
+    "text": 929.3643089995385,
+    "speech": 16296.737670999391
+  },
+  "load_counts": {
+    "vision": 1,
+    "text": 1,
+    "speech": 1
+  },
+  "failures": {},
+  "first_request_after_warmup": {
+    "file": "native-ambiguous.pdf",
+    "group": "native",
+    "path": "standard",
+    "cold": true,
+    "status": "partial",
+    "http": 200,
+    "expected_http": 200,
+    "expected_behavior": true,
+    "extraction_success": true,
+    "exact_fields_match": false,
+    "expected_warning_fields_found": {
+      "monthly_rental_amount": true,
+      "total_contract_amount": true
+    },
+    "error_code": null,
+    "counts": {
+      "project_name": [
+        1,
+        0,
+        0
+      ],
+      "start_date": [
+        0,
+        0,
+        0
+      ],
+      "end_date": [
+        0,
+        0,
+        0
+      ],
+      "rental_duration": [
+        0,
+        0,
+        0
+      ],
+      "lessor_name": [
+        0,
+        0,
+        0
+      ],
+      "lessor_national_id": [
+        0,
+        0,
+        0
+      ],
+      "phone": [
+        0,
+        0,
+        0
+      ],
+      "bank_name": [
+        0,
+        0,
+        0
+      ],
+      "bank_account_number": [
+        0,
+        0,
+        0
+      ],
+      "iban": [
+        0,
+        0,
+        0
+      ],
+      "vehicle_name": [
+        0,
+        1,
+        1
+      ],
+      "manufacturing_year": [
+        0,
+        0,
+        0
+      ],
+      "license_plate": [
+        0,
+        0,
+        0
+      ],
+      "driver_name": [
+        1,
+        0,
+        0
+      ],
+      "driver_national_id": [
+        0,
+        0,
+        0
+      ],
+      "insurance_policy_number": [
+        0,
+        0,
+        0
+      ],
+      "insurance_expiration_date": [
+        0,
+        0,
+        0
+      ],
+      "monthly_rental_amount": [
+        0,
+        0,
+        0
+      ],
+      "number_of_services": [
+        0,
+        0,
+        0
+      ],
+      "unit_price": [
+        0,
+        0,
+        0
+      ],
+      "total_contract_amount": [
+        0,
+        0,
+        0
+      ],
+      "obligations": [
+        0,
+        0,
+        0
+      ],
+      "special_agreements": [
+        0,
+        0,
+        0
+      ]
+    },
+    "end_to_end_ms": 130.85187700016832,
+    "processing_ms": 130.65416700010246,
+    "pdf_parse_ms": 83.99243500025477,
+    "labeled_form": 1.0,
+    "extraction_ms": 20.9245389996795
+  },
+  "standard": {
+    "n": 8,
+    "n_valid": 6,
+    "unique_inputs": 4,
+    "extraction_success_rate": 1.0,
+    "invalid_handling_rate": 1.0,
+    "json_validation": {
+      "n": 2,
+      "first_pass_rate": 1.0,
+      "final_rate": 1.0
+    },
+    "field_scores": {
+      "project_name": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1": 0.7272727272727273
+      },
+      "start_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "end_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "rental_duration": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "lessor_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "lessor_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "phone": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_account_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "iban": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "vehicle_name": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "manufacturing_year": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "license_plate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "driver_name": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "driver_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_policy_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_expiration_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "monthly_rental_amount": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "number_of_services": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unit_price": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "total_contract_amount": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "obligations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "special_agreements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "micro": {
+      "tp": 11,
+      "fp": 3,
+      "fn": 5,
+      "precision": 0.7857142857142857,
+      "recall": 0.6875,
+      "f1": 0.7333333333333333
+    },
+    "measurements": {
+      "end_to_end_ms": {
+        "n": 8,
+        "p50": 129.67657250010234,
+        "p95": 26986.10527070036
+      },
+      "processing_ms": {
+        "n": 8,
+        "p50": 129.6676860001753,
+        "p95": 26985.953190200413
+      },
+      "pdf_parse_ms": {
+        "n": 4,
+        "p50": 25.83341300032771,
+        "p95": 51.34063444979801
+      },
+      "image_decode_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "ocr_ms": {
+        "n": 2,
+        "p50": 216.2374494996584,
+        "p95": 226.00471344935613
+      },
+      "audio_decode_ms": {
+        "n": 2,
+        "p50": 57.98332699987441,
+        "p95": 92.41201700019701
+      },
+      "transcription_ms": {
+        "n": 2,
+        "p50": 16834.25306800018,
+        "p95": 16847.207972200067
+      },
+      "extraction_ms": {
+        "n": 6,
+        "p50": 0.5283755003802071,
+        "p95": 11044.033355749434
+      },
+      "tokens_per_second": {
+        "n": 2,
+        "p50": 6.434581854721886,
+        "p95": 10.285136939654414
+      },
+      "audio_real_time_factor": {
+        "n": 2,
+        "p50": 2.177148057551189,
+        "p95": 2.178823495386216
+      },
+      "peak_device_vram_bytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "peak_torch_allocated_bytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "max_peak_device_vram_bytes": null
+  },
+  "by_input_type": {
+    "audio": {
+      "n": 2,
+      "n_valid": 2,
+      "unique_inputs": 1,
+      "extraction_success_rate": 1.0,
+      "invalid_handling_rate": null,
+      "json_validation": {
+        "n": 2,
+        "first_pass_rate": 1.0,
+        "final_rate": 1.0
+      },
+      "field_scores": {
+        "project_name": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "start_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "end_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "rental_duration": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "phone": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_account_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "iban": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "vehicle_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "manufacturing_year": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "license_plate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_policy_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_expiration_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "monthly_rental_amount": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "number_of_services": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "unit_price": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "total_contract_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "obligations": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "special_agreements": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "micro": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333
+      },
+      "measurements": {
+        "end_to_end_ms": {
+          "n": 2,
+          "p50": 25537.059890000364,
+          "p95": 29884.19603210036
+        },
+        "processing_ms": {
+          "n": 2,
+          "p50": 25536.914162000357,
+          "p95": 29884.031246600534
+        },
+        "pdf_parse_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "image_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "ocr_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_decode_ms": {
+          "n": 2,
+          "p50": 57.98332699987441,
+          "p95": 92.41201700019701
+        },
+        "transcription_ms": {
+          "n": 2,
+          "p50": 16834.25306800018,
+          "p95": 16847.207972200067
+        },
+        "extraction_ms": {
+          "n": 2,
+          "p50": 8638.40035549947,
+          "p95": 12968.539755949405
+        },
+        "tokens_per_second": {
+          "n": 2,
+          "p50": 6.434581854721886,
+          "p95": 10.285136939654414
+        },
+        "audio_real_time_factor": {
+          "n": 2,
+          "p50": 2.177148057551189,
+          "p95": 2.178823495386216
+        },
+        "peak_device_vram_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_torch_allocated_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "max_peak_device_vram_bytes": null
+    },
+    "invalid": {
+      "n": 2,
+      "n_valid": 0,
+      "unique_inputs": 1,
+      "extraction_success_rate": null,
+      "invalid_handling_rate": 1.0,
+      "json_validation": {
+        "n": 0,
+        "first_pass_rate": null,
+        "final_rate": null
+      },
+      "field_scores": {
+        "project_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "start_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "end_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "rental_duration": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "phone": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_account_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "iban": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "vehicle_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "manufacturing_year": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "license_plate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_policy_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_expiration_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "monthly_rental_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "number_of_services": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "unit_price": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "total_contract_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "obligations": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "special_agreements": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "measurements": {
+        "end_to_end_ms": {
+          "n": 2,
+          "p50": 2.600001000246266,
+          "p95": 3.8272608003353525
+        },
+        "processing_ms": {
+          "n": 2,
+          "p50": 2.597074999812321,
+          "p95": 3.8253805998920143
+        },
+        "pdf_parse_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "image_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "ocr_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transcription_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "extraction_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tokens_per_second": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_real_time_factor": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_device_vram_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_torch_allocated_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "max_peak_device_vram_bytes": null
+    },
+    "native": {
+      "n": 2,
+      "n_valid": 2,
+      "unique_inputs": 1,
+      "extraction_success_rate": 1.0,
+      "invalid_handling_rate": null,
+      "json_validation": {
+        "n": 0,
+        "first_pass_rate": null,
+        "final_rate": null
+      },
+      "field_scores": {
+        "project_name": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "start_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "end_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "rental_duration": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "phone": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_account_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "iban": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "vehicle_name": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "manufacturing_year": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "license_plate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_name": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "driver_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_policy_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_expiration_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "monthly_rental_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "number_of_services": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "unit_price": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "total_contract_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "obligations": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "special_agreements": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "micro": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "measurements": {
+        "end_to_end_ms": {
+          "n": 2,
+          "p50": 9.673314500105334,
+          "p95": 13.115577350163221
+        },
+        "processing_ms": {
+          "n": 2,
+          "p50": 9.666061000189075,
+          "p95": 13.108811200208947
+        },
+        "pdf_parse_ms": {
+          "n": 2,
+          "p50": 8.32072799994421,
+          "p95": 11.486145000026227
+        },
+        "image_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "ocr_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transcription_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "extraction_ms": {
+          "n": 2,
+          "p50": 0.5283755003802071,
+          "p95": 0.7081140504396899
+        },
+        "tokens_per_second": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_real_time_factor": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_device_vram_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_torch_allocated_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "max_peak_device_vram_bytes": null
+    },
+    "scan": {
+      "n": 2,
+      "n_valid": 2,
+      "unique_inputs": 1,
+      "extraction_success_rate": 1.0,
+      "invalid_handling_rate": null,
+      "json_validation": {
+        "n": 0,
+        "first_pass_rate": null,
+        "final_rate": null
+      },
+      "field_scores": {
+        "project_name": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "start_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "end_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "rental_duration": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "lessor_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "phone": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_name": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "bank_account_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "iban": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "vehicle_name": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "manufacturing_year": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "license_plate": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "driver_name": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "driver_national_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_policy_number": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "insurance_expiration_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "monthly_rental_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "number_of_services": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "unit_price": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "total_contract_amount": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "obligations": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "special_agreements": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "micro": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "measurements": {
+        "end_to_end_ms": {
+          "n": 2,
+          "p50": 263.59629250009675,
+          "p95": 279.5633711501523
+        },
+        "processing_ms": {
+          "n": 2,
+          "p50": 263.5852920002435,
+          "p95": 279.55242510033713
+        },
+        "pdf_parse_ms": {
+          "n": 2,
+          "p50": 46.60053650013651,
+          "p95": 52.694948149701304
+        },
+        "image_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "ocr_ms": {
+          "n": 2,
+          "p50": 216.2374494996584,
+          "p95": 226.00471344935613
+        },
+        "audio_decode_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transcription_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "extraction_ms": {
+          "n": 2,
+          "p50": 0.2579934998721001,
+          "p95": 0.28269985032238765
+        },
+        "tokens_per_second": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "audio_real_time_factor": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_device_vram_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "peak_torch_allocated_bytes": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "max_peak_device_vram_bytes": null
+    }
+  },
+  "paired_vision_comparison": null,
+  "raw_measurements": [
+    {
+      "file": "native-ambiguous.pdf",
+      "group": "native",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": true
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          1,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          1,
+          1
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          1,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 5.848578000041016,
+      "processing_ms": 5.840783000166994,
+      "pdf_parse_ms": 4.803597999853082,
+      "labeled_form": 1.0,
+      "extraction_ms": 0.3286660003141151
+    },
+    {
+      "file": "scan.pdf",
+      "group": "scan",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": true,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": true
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          1,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          1,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          1,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 281.3374910001585,
+      "processing_ms": 281.32655100034754,
+      "pdf_parse_ms": 53.37210499965295,
+      "generation_tokens": 0,
+      "ocr_ms": 227.08996499932255,
+      "labeled_form": 1.0,
+      "extraction_ms": 0.23054199937178055
+    },
+    {
+      "file": "corrupt.pdf",
+      "group": "invalid",
+      "path": "standard",
+      "cold": false,
+      "status": "error",
+      "http": 422,
+      "expected_http": 422,
+      "expected_behavior": true,
+      "extraction_success": false,
+      "exact_fields_match": true,
+      "expected_warning_fields_found": {},
+      "error_code": "corrupt_pdf",
+      "counts": {
+        "project_name": [
+          0,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 3.963623000345251,
+      "processing_ms": 3.961858999900869
+    },
+    {
+      "file": "audio-price.wav",
+      "group": "audio",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {},
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          0,
+          1,
+          1
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          1
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 30367.211159000362,
+      "processing_ms": 30367.044256000554,
+      "audio_decode_ms": 96.23742700023286,
+      "audio_seconds": 7.73225,
+      "transcription_ms": 16819.858730000306,
+      "json_first_pass_valid": 1.0,
+      "json_final_valid": 1.0,
+      "generation_tokens": 29,
+      "json_attempts": 1,
+      "extraction_ms": 13449.666355999398,
+      "tokens_per_second": 2.1561873159079648,
+      "audio_real_time_factor": 2.1752864599567148
+    },
+    {
+      "file": "native-ambiguous.pdf",
+      "group": "native",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": true
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          1,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          1,
+          1
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          1,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 13.498051000169653,
+      "processing_ms": 13.491339000211156,
+      "pdf_parse_ms": 11.83785800003534,
+      "labeled_form": 1.0,
+      "extraction_ms": 0.7280850004462991
+    },
+    {
+      "file": "scan.pdf",
+      "group": "scan",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": true,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": true
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          1,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          1,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          1,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 245.85509400003502,
+      "processing_ms": 245.84403300013946,
+      "pdf_parse_ms": 39.82896800062008,
+      "generation_tokens": 0,
+      "ocr_ms": 205.38493399999425,
+      "labeled_form": 1.0,
+      "extraction_ms": 0.2854450003724196
+    },
+    {
+      "file": "corrupt.pdf",
+      "group": "invalid",
+      "path": "standard",
+      "cold": false,
+      "status": "error",
+      "http": 422,
+      "expected_http": 422,
+      "expected_behavior": true,
+      "extraction_success": false,
+      "exact_fields_match": true,
+      "expected_warning_fields_found": {},
+      "error_code": "corrupt_pdf",
+      "counts": {
+        "project_name": [
+          0,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 1.2363790001472807,
+      "processing_ms": 1.232290999723773
+    },
+    {
+      "file": "audio-price.wav",
+      "group": "audio",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "http": 200,
+      "expected_http": 200,
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {},
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          0,
+          0,
+          1
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          1,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 20706.908621000366,
+      "processing_ms": 20706.78406800016,
+      "audio_decode_ms": 19.72922699951596,
+      "audio_seconds": 7.73225,
+      "transcription_ms": 16848.647406000055,
+      "json_first_pass_valid": 1.0,
+      "json_final_valid": 1.0,
+      "generation_tokens": 41,
+      "json_attempts": 1,
+      "extraction_ms": 3827.1343549995436,
+      "tokens_per_second": 10.712976393535808,
+      "audio_real_time_factor": 2.1790096551456632
+    }
+  ],
+  "cold_start_plus_first_request_ms": 26771.927257000243,
+  "repeats": 2,
+  "measurement_date": "2026-12-13",
+  "environment": "Local CPU, all models resident, cached model files",
+  "peak_process_rss_bytes": 3266961408,
+  "fixtures_sha256": {
+    "scan.pdf": "c926476fa10d4c234d4cabecff1e4e01666d76a9c93ea2c251f519daef5ac419",
+    "audio-price.wav": "4cc5679251e8fdac38f96ea1d0def5e74eccfafd9db6642b94daf229afd51a28",
+    "corrupt.pdf": "3ce978566f5162e026abf554be3cbc43114309ea9df7c25c31b6c0283b1dcc6a",
+    "native-ambiguous.pdf": "25fe3e38c7f1fc3a9642bd99dbe6a0ab29e3de90c276583fc4beb879d6696a8d"
+  },
+  "audio_fixture": "Mana Persian Piper reading of the audio-price script in benchmarks/dataset.py"
+}
