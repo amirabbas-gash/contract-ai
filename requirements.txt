@@ -21,3 +21,4 @@ pytest==9.0.2
 nvidia-ml-py==13.620.70
 anyio==4.12.1
 starlette==0.52.1
+lm-format-enforcer==0.11.3

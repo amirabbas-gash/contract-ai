@@ -62,8 +62,14 @@ class ZeroRuntime(Runtime):
 
     def transcribe(self, audio):
         transcriber = self._get("speech")
+        prompt = transcriber.tokenizer.get_prompt_ids(
+            "قرارداد سرویس ایاب و ذهاب کارکنان، نام پروژه، نام خودرو، نام راننده، اجاره، تومان، ریال.",
+            return_tensors="pt",
+        ).to(transcriber.device)
         with self.torch.inference_mode():
-            result = transcriber(audio, generate_kwargs={"language": "fa", "task": "transcribe"})
+            result = transcriber(
+                audio, generate_kwargs={"language": "fa", "task": "transcribe", "prompt_ids": prompt}
+            )
         return [SimpleNamespace(text=result["text"])]
 
 

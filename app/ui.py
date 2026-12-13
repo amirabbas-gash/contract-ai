@@ -74,6 +74,7 @@ def build_ui(runtime, process, *, gpu_callback=None):
                 latency = gr.Textbox(label="زمان پردازش (میلی‌ثانیه)", interactive=False)
             warnings = gr.Textbox(label="هشدارها", interactive=False, lines=2)
             raw = gr.Textbox(label="متن استخراج‌شده یا رونوشت صوت", interactive=False, lines=5)
+            metadata = gr.JSON(label="نتیجهٔ معتبر", visible=False) if gpu_callback else None
             fields = {}
             gr.Markdown("برای جایگزینی یک مقدار، ابتدا آن را پاک کنید یا یک فرم تازه باز کنید.")
             reset = gr.Button("فرم تازه")
@@ -88,7 +89,10 @@ def build_ui(runtime, process, *, gpu_callback=None):
                                 lines=2 if key in {"obligations", "special_agreements"} else 1,
                             )
 
-        outputs = [status, latency, warnings, raw, *fields.values(), doc_button, audio_button, reset]
+        display_outputs = [status, latency, warnings, raw]
+        if metadata is not None:
+            display_outputs.append(metadata)
+        outputs = [*display_outputs, *fields.values(), doc_button, audio_button, reset]
         interactive = [*fields.values(), doc_button, audio_button, reset]
 
         def mark_processing():
@@ -117,6 +121,7 @@ def build_ui(runtime, process, *, gpu_callback=None):
                 f"{result.latency_ms:.0f}",
                 "\n".join(messages),
                 result.raw_text,
+                *([result.model_dump()] if metadata is not None else []),
                 *[gr.update(value=value, interactive=True) for value in combined.values()],
                 *[gr.update(interactive=True) for _ in range(3)],
             ]
@@ -131,12 +136,13 @@ def build_ui(runtime, process, *, gpu_callback=None):
                     "0",
                     "فقط یکی از فایل صوتی یا صدای ضبط‌شده را انتخاب کنید.",
                     "",
+                    *([None] if metadata is not None else []),
                     *[gr.update(interactive=True) for _ in interactive],
                 ]
             return run("audio", path or mic, values)
 
         def clear():
-            return ["", "", "", "", *["" for _ in fields]]
+            return ["", "", "", "", *([None] if metadata is not None else []), *["" for _ in fields]]
 
         def restore_after_error():
             return [

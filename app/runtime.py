@@ -15,7 +15,7 @@ from app.config import (
     VL_MODEL,
     VL_REVISION,
 )
-from app.schemas import InputError
+from app.schemas import InputError, generation_schema
 
 logger = logging.getLogger(__name__)
 GIB = 1024**3
@@ -36,6 +36,7 @@ class Runtime:
         self.torch = None
         self.startup_ms = None
         self.memory_sampler = None
+        self.format_tokenizers = {}
 
     @property
     def ready(self):
@@ -150,6 +151,7 @@ class Runtime:
         if name == "text":
             tokenizer = AutoTokenizer.from_pretrained(TEXT_MODEL, revision=TEXT_REVISION)
             model = AutoModelForCausalLM.from_pretrained(TEXT_MODEL, revision=TEXT_REVISION, **opts)
+            self.prepare_format_tokenizer(name, tokenizer)
             return model.eval(), tokenizer, None
         processor = AutoProcessor.from_pretrained(
             VL_MODEL,
@@ -160,7 +162,22 @@ class Runtime:
         model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
             VL_MODEL, revision=VL_REVISION, **opts
         )
+        self.prepare_format_tokenizer(name, processor.tokenizer)
         return model.eval(), processor.tokenizer, processor
+
+    def prepare_format_tokenizer(self, name, tokenizer):
+        from lmformatenforcer.integrations.transformers import build_token_enforcer_tokenizer_data
+
+        self.format_tokenizers[name] = build_token_enforcer_tokenizer_data(tokenizer)
+
+    def json_constraint(self, name, include_transcript):
+        from lmformatenforcer import JsonSchemaParser
+        from lmformatenforcer.integrations.transformers import (
+            build_transformers_prefix_allowed_tokens_fn,
+        )
+
+        parser = JsonSchemaParser(generation_schema(include_transcript=include_transcript))
+        return build_transformers_prefix_allowed_tokens_fn(self.format_tokenizers[name], parser)
 
     def _load_speech(self):
         import ctranslate2
@@ -236,6 +253,14 @@ class Runtime:
         if length > MAX_INPUT_TOKENS:
             raise InputError("text_too_long", "تعداد توکن‌های ورودی از حد مجاز بیشتر است.")
         inputs = inputs.to(model.device)
+        generation_options = {}
+        if structured:
+            constraint = self.json_constraint(name, image is not None)
+
+            def allow_completion_tokens(batch, sequence):
+                return constraint(batch, sequence[length:])
+
+            generation_options["prefix_allowed_tokens_fn"] = allow_completion_tokens
         with self.torch.inference_mode():
             output = model.generate(
                 **inputs,
@@ -245,6 +270,7 @@ class Runtime:
                 top_k=None,
                 max_new_tokens=max_tokens,
                 use_cache=True,
+                **generation_options,
             )
         tokens = output[0, length:]
         # Move the completion once. This also waits for the CUDA generation kernels.

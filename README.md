@@ -13,7 +13,7 @@ Extract fields for a single contract type, employee transportation (سرویس �
 
 - **PDF and images.** PyMuPDF reads embedded text per page and rasterizes pages without usable native text. The Qwen vision model transcribes scan and image content. A one-call image-to-JSON path can return both the verbatim transcript and fields for single images or scans. Multi-page PDFs use the page-by-page pipeline.
 - **Speech.** PyAV checks the media container and decodes a bounded mono waveform. Faster-Whisper transcribes with `language="fa"` and voice activity detection.
-- **Fields.** A deterministic Qwen generation call reads the normalized source as untrusted data. Strict JSON decoding and Pydantic validation allow one retry. Conflicts stay blank and produce a warning. Money keeps its stated currency and exact decimal value. Identifiers remain strings and dates retain their original calendar. Missing information stays null.
+- **Fields.** A deterministic Qwen generation call reads the normalized source as untrusted data. LM Format Enforcer constrains generation to JSON derived from the Pydantic schema. Strict decoding and validation allow one retry. Conflicts stay blank and produce a warning. Money keeps its stated currency and exact decimal value. Identifiers remain strings and dates retain their original calendar. Missing information stays null.
 - **Service.** One Uvicorn worker serves both FastAPI and Gradio. Startup downloads pinned weights, loads them once, and warms the inference paths in the background. One shared GPU lock handles requests from both entry points. Liveness stays available during load, and readiness returns 503 until all models are warm. An OCR or speech failure can preserve earlier text and fields. A failed structured extraction retains the source text and returns an error.
 
 The reference images were unavailable in this workspace. The schema follows the written field list and includes rental duration, bank name and obligations under the four requested sections. Exact reference labels, layout and unreadable reference-only fields remain unverified.
@@ -83,7 +83,7 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 
 | Environment | Measured results |
 | --- | --- |
-| Local CPU | 25 tests passed using mocked inference. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
+| Local CPU | 28 tests passed using mocked inference and a real JSON grammar parser. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
 | Colab GPU | Unmeasured. Use the notebook to produce the `colab-*.json` reports and select the configuration. |
 | Independent deployment | Unmeasured. Run the HTTP benchmark below after Space deployment. |
 
@@ -92,7 +92,7 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 - [Public GitHub source](https://github.com/amirabbas-gash/contract-ai)
 - [Colab T4 evaluation notebook](https://colab.research.google.com/drive/1SPPKfka4oBTh1TjK6zXYQrBs2X3-8csM)
 
-**Status:** The source is published on GitHub. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account, so the deployment targets Modal. The Docker image built successfully on Modal. Modal rejected GPU deployment because the workspace has no payment method on file.
+The source is published on GitHub and the free Gradio Space is public. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account. The Docker image built successfully on Modal, but Modal rejected GPU deployment because the workspace has no payment method on file.
 
 1. Authenticate the official Modal CLI against a workspace with GPU access using `modal setup`. Set the measured `CONTRACT_*` environment variables before deploying. The default target is a single T4 with a cached model volume and scale-to-zero after 60 idle seconds. `CONTRACT_MODAL_GPU` overrides the GPU type. [Modal GPU configuration](https://modal.com/docs/guide/gpu)
 
@@ -117,6 +117,12 @@ The same Dockerfile also supports a public Hugging Face Docker Space with dedica
 The free Space runs the same Persian form and extraction logic. Gradio queues GPU requests, and the Space uses PyTorch Whisper Large-v3-Turbo for Persian speech. The Docker configuration provides the dedicated GPU runtime, Faster-Whisper, custom FastAPI routes and readiness checks. The free deployment exposes Gradio's extraction endpoints and follows [ZeroGPU quota and availability limits](https://huggingface.co/docs/hub/spaces-zerogpu).
 
 To reproduce the Space, create a public Gradio Space on free ZeroGPU. Place the files in `zerogpu/` at the Space repository root, along with `app/*.py` and `benchmarks/dataset.py` in their corresponding directories. The Space builder supplies its managed `spaces` package.
+
+Run the public smoke benchmark after generating the synthetic fixtures. It records timings, validation rates and field scores for the native PDF, scanned PDF, Persian audio and corrupted PDF. Use `--authenticated` with a signed-in Hugging Face CLI to use your account's free quota.
+
+```bash
+python -m benchmarks.space_smoke --url https://khodeamirabbas-contract-ai.hf.space --repeats 3 --output deployment-zerogpu.json
+```
 
 The public demo is for synthetic, noncommercial evaluation. Model weights stay in the model cache. Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. PyMuPDF is distributed under AGPL or commercial terms. Make corresponding source available for public hosting under the applicable license. [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)
 

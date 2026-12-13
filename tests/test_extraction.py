@@ -61,3 +61,36 @@ def test_money_without_currency_evidence_is_left_blank():
     output = check_currency_evidence(output, "قیمت هر سرویس: ۱۰۰")
     assert output.fields.unit_price is None
     assert output.conflicts == ["unit_price"]
+
+
+def test_accepts_a_single_json_markdown_fence():
+    assert decode('```json\n{"fields":{"project_name":"بهار"}}\n```').fields.project_name == "بهار"
+    with pytest.raises(ValueError):
+        decode('Explanation\n```json\n{"fields":{}}\n```')
+
+
+@pytest.mark.parametrize("with_transcript", [False, True])
+def test_generation_schema_allows_persian_fields_and_requires_the_envelope(with_transcript):
+    import json
+    from string import printable
+
+    from lmformatenforcer import CharacterLevelParserConfig, JsonSchemaParser
+
+    from app.schemas import generation_schema
+
+    output = {
+        "fields": {"project_name": "بهار", "unit_price": {"amount": "1250", "currency": "rial"}},
+        "conflicts": ["total_contract_amount"],
+    }
+    if with_transcript:
+        output["raw_text"] = "نام پروژه: بهار"
+    payload = json.dumps(output, ensure_ascii=False)
+    parser = JsonSchemaParser(
+        generation_schema(include_transcript=with_transcript),
+        config=CharacterLevelParserConfig(alphabet=printable + "ابهارمپژون:"),
+    )
+    for character in payload:
+        assert character in parser.get_allowed_characters()
+        parser = parser.add_character(character)
+    assert parser.can_end()
+    assert decode(payload).fields.project_name == "بهار"

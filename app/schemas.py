@@ -162,6 +162,19 @@ class ModelOutput(StrictModel):
         }
 
 
+def generation_schema(*, include_transcript: bool) -> dict:
+    schema = ModelOutput.model_json_schema()
+    properties = schema["properties"]
+    properties["conflicts"]["items"] = {"enum": list(LABELS)}
+    schema["required"].append("conflicts")
+    if include_transcript:
+        properties["raw_text"] = {"type": "string", "minLength": 1, "maxLength": 32000}
+        schema["required"].append("raw_text")
+    else:
+        del properties["raw_text"]
+    return schema
+
+
 class Result(StrictModel):
     status: Literal["success", "partial", "error"] = "error"
     raw_text: str = ""
