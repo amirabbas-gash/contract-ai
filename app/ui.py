@@ -30,7 +30,7 @@ def merge_fields(fields, current):
     return values, warnings
 
 
-def mount_ui(app, runtime, process):
+def build_ui(runtime, process, *, gpu_callback=None):
     title = "استخراج اطلاعات قرارداد سرویس ایاب و ذهاب"
     sample_root = Path(__file__).resolve().parents[1] / "benchmarks" / "generated"
     samples = {
@@ -138,23 +138,44 @@ def mount_ui(app, runtime, process):
         def clear():
             return ["", "", "", "", *["" for _ in fields]]
 
-        for button, callback, sources in (
-            (doc_button, run_doc, [doc]),
-            (audio_button, run_audio, [audio_file, recording]),
+        def restore_after_error():
+            return [
+                "خطای اجرای پردازش",
+                *[gr.update(interactive=True) for _ in interactive],
+            ]
+
+        for button, callback, sources, name in (
+            (doc_button, run_doc, [doc], "extract_document"),
+            (audio_button, run_audio, [audio_file, recording], "extract_audio"),
         ):
-            button.click(
+            event = button.click(
                 mark_processing,
                 outputs=[status, *interactive],
                 queue=False,
                 api_visibility="private",
             ).then(
-                callback,
+                gpu_callback(callback) if gpu_callback else callback,
                 inputs=[*sources, *fields.values()],
                 outputs=outputs,
-                queue=False,
-                api_visibility="private",
+                queue=gpu_callback is not None,
+                concurrency_id="contract-gpu",
+                concurrency_limit=1,
+                api_name=name if gpu_callback else None,
+                api_visibility="public" if gpu_callback else "private",
             )
+            if gpu_callback is not None:
+                event.failure(
+                    restore_after_error,
+                    outputs=[status, *interactive],
+                    queue=False,
+                    api_visibility="private",
+                )
         reset.click(clear, outputs=outputs[:-3], queue=False, api_visibility="private")
+    return demo, [str(path) for path in samples.values()]
+
+
+def mount_ui(app, runtime, process):
+    demo, sample_paths = build_ui(runtime, process)
     return gr.mount_gradio_app(
         app,
         demo,
@@ -165,5 +186,5 @@ def mount_ui(app, runtime, process):
         footer_links=[],
         enable_monitoring=False,
         ssr_mode=False,
-        allowed_paths=[str(path) for path in samples.values()],
+        allowed_paths=sample_paths,
     )

@@ -202,3 +202,24 @@ def test_direct_image_returns_fields_and_raw_transcript():
     assert result.raw_text == "نام پروژه: بهار"
     assert result.fields.project_name == "بهار"
     assert "ocr_ms" not in result.metrics
+
+
+def test_zerogpu_ui_has_queued_public_extraction_callbacks():
+    from app.main import process
+    from app.ui import build_ui
+
+    wrapped = []
+
+    def wrap(callback):
+        wrapped.append(callback.__name__)
+        return callback
+
+    demo, _ = build_ui(FakeRuntime(), process, gpu_callback=wrap)
+    endpoints = {
+        event["api_name"]: event
+        for event in demo.config["dependencies"]
+        if event["api_name"] in {"extract_document", "extract_audio"}
+    }
+    assert wrapped == ["run_doc", "run_audio"]
+    assert endpoints.keys() == {"extract_document", "extract_audio"}
+    assert all(event["queue"] for event in endpoints.values())

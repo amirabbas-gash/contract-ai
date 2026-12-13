@@ -83,7 +83,7 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 
 | Environment | Measured results |
 | --- | --- |
-| Local CPU | 24 tests passed using mocked inference. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
+| Local CPU | 25 tests passed using mocked inference. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
 | Colab GPU | Unmeasured. Use the notebook to produce the `colab-*.json` reports and select the configuration. |
 | Independent deployment | Unmeasured. Run the HTTP benchmark below after Space deployment. |
 
@@ -109,6 +109,14 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
    ```
 
 The same Dockerfile also supports a public Hugging Face Docker Space with dedicated GPU hardware if available. Its startup port is 7860. Configure `CONTRACT_SOURCE_URL` and the measured `CONTRACT_*` settings, then push the GitHub revision to the Space. [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)
+
+### Free Hugging Face Space
+
+[Public ZeroGPU Space](https://huggingface.co/spaces/khodeamirabbas/contract-ai)
+
+The free Space runs the same Persian form and extraction logic. Gradio queues GPU requests, and the Space uses PyTorch Whisper Large-v3-Turbo for Persian speech. The Docker configuration provides the dedicated GPU runtime, Faster-Whisper, custom FastAPI routes and readiness checks. The free deployment exposes Gradio's extraction endpoints and follows [ZeroGPU quota and availability limits](https://huggingface.co/docs/hub/spaces-zerogpu).
+
+To reproduce the Space, create a public Gradio Space on free ZeroGPU. Place the files in `zerogpu/` at the Space repository root, along with `app/*.py` and `benchmarks/dataset.py` in their corresponding directories. The Space builder supplies its managed `spaces` package.
 
 The public demo is for synthetic, noncommercial evaluation. Model weights stay in the model cache. Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. PyMuPDF is distributed under AGPL or commercial terms. Make corresponding source available for public hosting under the applicable license. [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)
 
