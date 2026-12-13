@@ -13,7 +13,7 @@ Extract fields for a single contract type, employee transportation (سرویس �
 
 - **PDF and images.** PyMuPDF reads embedded text per page and rasterizes pages without usable native text. The Qwen vision model transcribes scan and image content. A one-call image-to-JSON path can return both the verbatim transcript and fields for single images or scans. Multi-page PDFs use the page-by-page pipeline.
 - **Speech.** PyAV checks the media container and decodes a bounded mono waveform. Faster-Whisper transcribes with `language="fa"` and voice activity detection.
-- **Fields.** A deterministic Qwen generation call reads the normalized source as untrusted data. LM Format Enforcer constrains generation to JSON derived from the Pydantic schema. Strict decoding and validation allow one retry. Conflicts stay blank and produce a warning. Money keeps its stated currency and exact decimal value. Identifiers remain strings and dates retain their original calendar. Missing information stays null.
+- **Fields.** Recognizable transportation forms with at least three explicitly labeled rows go through direct Pydantic validation. Other text uses deterministic Qwen generation with a JSON grammar derived from the schema. Strict decoding and validation allow one retry. Conflicts stay blank and produce a warning. Money keeps its stated currency and exact decimal value. Identifiers remain strings and dates retain their original calendar. Missing information stays null.
 - **Service.** One Uvicorn worker serves both FastAPI and Gradio. Startup downloads pinned weights, loads them once, and warms the inference paths in the background. One shared GPU lock handles requests from both entry points. Liveness stays available during load, and readiness returns 503 until all models are warm. An OCR or speech failure can preserve earlier text and fields. A failed structured extraction retains the source text and returns an error.
 
 The reference images were unavailable in this workspace. The schema follows the written field list and includes rental duration, bank name and obligations under the four requested sections. Exact reference labels, layout and unreadable reference-only fields remain unverified.
@@ -83,7 +83,7 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 
 | Environment | Measured results |
 | --- | --- |
-| Local CPU | 32 tests passed using mocked inference and a real JSON grammar parser. Generated and decoded the synthetic fixtures. This host has no visible NVIDIA GPU. |
+| Local CPU | 33 tests passed. The updated native PDF completed locally in 5.9 ms with both ambiguous amounts blank and no model call. This host has no visible NVIDIA GPU. |
 | Colab GPU | Unmeasured. Use the notebook to produce the `colab-*.json` reports and select the configuration. |
 | Docker GPU deployment | Unmeasured. Run the FastAPI benchmark after deployment on a dedicated GPU. |
 
@@ -113,6 +113,8 @@ The same Dockerfile also supports a public Hugging Face Docker Space with dedica
 ### Free Hugging Face Space
 
 [Public ZeroGPU Space](https://huggingface.co/spaces/khodeamirabbas/contract-ai)
+
+The four-request deployment smoke run reported HTTP 200 for the public UI, populated all three forms, and rejected the corrupt PDF. Processing took 12.0 s for the native PDF, 14.5 s for the scan, and 3.0 s for speech and field extraction. End-to-end P50 was 99.6 s and P95 was 107.8 s across the four requests, including upload and queue time. Exact field F1 was 0.21, with errors in names, role assignment and ambiguous prices. This small run measures deployment behavior and exposes accuracy issues. [Measured JSON](benchmarks/zerogpu-verification.json)
 
 The free Space runs the same Persian form and extraction logic. Gradio queues GPU requests, and the Space uses PyTorch Whisper Large-v3-Turbo for Persian speech. The Docker configuration provides the dedicated GPU runtime, Faster-Whisper, custom FastAPI routes and readiness checks. The free deployment exposes Gradio's extraction endpoints and follows [ZeroGPU quota and availability limits](https://huggingface.co/docs/hub/spaces-zerogpu).
 

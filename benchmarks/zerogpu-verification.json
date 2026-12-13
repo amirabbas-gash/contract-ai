@@ -1,0 +1,881 @@
+{
+  "deployment": "https://khodeamirabbas-contract-ai.hf.space",
+  "public_config_status": 200,
+  "provider": "Hugging Face ZeroGPU",
+  "requested_repeats": 1,
+  "summary": {
+    "n": 4,
+    "n_valid": 3,
+    "unique_inputs": 4,
+    "extraction_success_rate": 1.0,
+    "invalid_handling_rate": 1.0,
+    "json_validation": {
+      "n": 3,
+      "first_pass_rate": 1.0,
+      "final_rate": 1.0
+    },
+    "field_scores": {
+      "project_name": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333
+      },
+      "start_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "end_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "rental_duration": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "lessor_name": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "lessor_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "phone": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_account_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "iban": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "vehicle_name": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "manufacturing_year": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "license_plate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "driver_name": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "driver_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_policy_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_expiration_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "monthly_rental_amount": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "number_of_services": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unit_price": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "total_contract_amount": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "obligations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "special_agreements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "micro": {
+      "tp": 2,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.18181818181818182,
+      "recall": 0.25,
+      "f1": 0.21052631578947367
+    },
+    "measurements": {
+      "end_to_end_ms": {
+        "n": 4,
+        "p50": 99615.4985180001,
+        "p95": 107770.1609485499
+      },
+      "processing_ms": {
+        "n": 4,
+        "p50": 7505.473894500028,
+        "p95": 14145.443291698939
+      },
+      "pdf_parse_ms": {
+        "n": 2,
+        "p50": 28.47590850069537,
+        "p95": 45.061320450986386
+      },
+      "image_decode_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "ocr_ms": {
+        "n": 1,
+        "p50": 4392.151801999717,
+        "p95": 4392.151801999717
+      },
+      "audio_decode_ms": {
+        "n": 1,
+        "p50": 16.574519999267068,
+        "p95": 16.574519999267068
+      },
+      "transcription_ms": {
+        "n": 1,
+        "p50": 1133.2862609997392,
+        "p95": 1133.2862609997392
+      },
+      "extraction_ms": {
+        "n": 3,
+        "p50": 10090.151852000417,
+        "p95": 11764.514954301194
+      },
+      "tokens_per_second": {
+        "n": 3,
+        "p50": 21.25424247199852,
+        "p95": 27.169782428421886
+      },
+      "audio_real_time_factor": {
+        "n": 1,
+        "p50": 0.15228248602522698,
+        "p95": 0.15228248602522698
+      },
+      "peak_device_vram_bytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "peak_torch_allocated_bytes": {
+        "n": 4,
+        "p50": 9404177664.0,
+        "p95": 9652413721.6
+      }
+    },
+    "max_peak_device_vram_bytes": null
+  },
+  "requests": [
+    {
+      "file": "native-ambiguous.pdf",
+      "group": "native",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": false
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          1,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          1,
+          1
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          1,
+          1
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          1,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 107453.89578499999,
+      "processing_ms": 11962.859972001752,
+      "pdf_parse_ms": 10.047673000372015,
+      "json_first_pass_valid": 1.0,
+      "json_final_valid": 1.0,
+      "generation_tokens": 254.0,
+      "json_attempts": 1.0,
+      "extraction_ms": 11950.55529900128,
+      "peak_torch_allocated_bytes": 9334784000.0,
+      "tokens_per_second": 21.25424247199852,
+      "raw_text": "ﻗﺮﺍﺭﺩﺍﺩ ﺳﺮﻭﯾﺲ ﺍﯾﺎﺏ ﻭ ﺫﻫﺎﺏ ﮐﺎﺭﮐﻨﺎﻥ\nﻧﺎﻡ ﭘﺮﻭﮊﻩ: ﺳﺮﻭﯾﺲ ﺳﺮﻭ\nﻧﺎﻡ ﺭﺍﻧﻨﺪﻩ: ﻋǁﯽ ﺍﻣﯿﺪ\nﻧﺎﻡ ﺧﻮﺩﺭﻭ: ﻣﯿﻨﯽ ﺑﻮﺱ\nﺍﺟﺎﺭﻩ ﻣﺎﻫﺎﻧﻪ: ۸٬۰۰۰٬۰۰۰\nﻣﺒǁﻎ ﮐﻞ ﻗﺮﺍﺭﺩﺍﺩ: ۲۰٬۰۰۰٬۰۰۰\n ﺗﻮﻣﺎﻥ\nﻣﺒǁﻎ ﮐﻞ ﻗﺮﺍﺭﺩﺍﺩ: ۲۵٬۰۰۰٬۰۰۰\n ﺗﻮﻣﺎﻥ",
+      "populated_fields": {
+        "project_name": "سرویس سرو",
+        "vehicle_name": "مینی بوس",
+        "driver_name": "عǁی امید",
+        "total_contract_amount": "25000000 تومان"
+      },
+      "form_matches_result": true,
+      "fixture_sha256": "e3cc914a830f2e2838ffd83200d4e76d9df12abca4a3483c12e1a9fb6c4fb385",
+      "alternate_audio_fixture": false,
+      "application_status_code": 200,
+      "expected_application_status_code": 200
+    },
+    {
+      "file": "scan.pdf",
+      "group": "scan",
+      "path": "standard",
+      "cold": false,
+      "status": "partial",
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {
+        "monthly_rental_amount": true,
+        "total_contract_amount": false
+      },
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          0,
+          1,
+          1
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          1,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          1,
+          1
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          1,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          1,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 107825.9724479999,
+      "processing_ms": 14530.605053998443,
+      "pdf_parse_ms": 46.90414400101872,
+      "generation_tokens": 403.0,
+      "ocr_ms": 4392.151801999717,
+      "json_first_pass_valid": 1.0,
+      "json_final_valid": 1.0,
+      "json_attempts": 1.0,
+      "extraction_ms": 10090.151852000417,
+      "peak_torch_allocated_bytes": 9683974144.0,
+      "tokens_per_second": 27.82706464580226,
+      "raw_text": "قرارداد سرویس ایاب و ذهاب کارکنان\n\nنام بروزده: سرویس سرو\nنام رائنده: علی امید\nنام خودرو: مینیبوس\nاجاره ماهانه: ۸۰۰،۰۰۰ تومان\nمبلغ کل قرارداد: ۲۰۰،۰۰۰ تومان\nمبلغ کل قرارداد: ۲۵۰،۰۰۰ تومان",
+      "populated_fields": {
+        "project_name": "قرارداد سرویس ایاب و ذهاب کارکنان",
+        "lessor_name": "سرویس سرو",
+        "vehicle_name": "مینیبوس",
+        "driver_name": "علی امید",
+        "total_contract_amount": "250000 تومان"
+      },
+      "form_matches_result": true,
+      "fixture_sha256": "40b7448b49fe0f51c9575e6aedb1331be60f06c5a05245524a83a4e15c5b2b61",
+      "alternate_audio_fixture": false,
+      "application_status_code": 200,
+      "expected_application_status_code": 200
+    },
+    {
+      "file": "audio-project.wav",
+      "group": "audio",
+      "path": "standard",
+      "cold": false,
+      "status": "success",
+      "expected_behavior": true,
+      "extraction_success": true,
+      "exact_fields_match": false,
+      "expected_warning_fields_found": {},
+      "error_code": null,
+      "counts": {
+        "project_name": [
+          0,
+          1,
+          1
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          1,
+          1
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 7883.675638000113,
+      "processing_ms": 3048.0878169983043,
+      "audio_decode_ms": 16.574519999267068,
+      "audio_seconds": 7.442,
+      "transcription_ms": 1133.2862609997392,
+      "json_first_pass_valid": 1.0,
+      "json_final_valid": 1.0,
+      "generation_tokens": 38.0,
+      "json_attempts": 1.0,
+      "extraction_ms": 1896.699840999645,
+      "peak_torch_allocated_bytes": 9473571328.0,
+      "tokens_per_second": 20.034798959002558,
+      "audio_real_time_factor": 0.15228248602522698,
+      "raw_text": "این قرارداد سرویس ایاب و ذهاب کارکنان است. نام پروژه نام بان بهار است. نام خودرو ون است.",
+      "populated_fields": {
+        "project_name": "نام بان بهار",
+        "vehicle_name": "وین"
+      },
+      "form_matches_result": true,
+      "fixture_sha256": "e061fec49a9cf33095beb16f2a02aea633b1342a661ba4394933b7272028d66e",
+      "alternate_audio_fixture": true,
+      "application_status_code": 200,
+      "expected_application_status_code": 200
+    },
+    {
+      "file": "corrupt.pdf",
+      "group": "invalid",
+      "path": "standard",
+      "cold": false,
+      "status": "error",
+      "expected_behavior": true,
+      "extraction_success": false,
+      "exact_fields_match": true,
+      "expected_warning_fields_found": {},
+      "error_code": "corrupt_pdf",
+      "counts": {
+        "project_name": [
+          0,
+          0,
+          0
+        ],
+        "start_date": [
+          0,
+          0,
+          0
+        ],
+        "end_date": [
+          0,
+          0,
+          0
+        ],
+        "rental_duration": [
+          0,
+          0,
+          0
+        ],
+        "lessor_name": [
+          0,
+          0,
+          0
+        ],
+        "lessor_national_id": [
+          0,
+          0,
+          0
+        ],
+        "phone": [
+          0,
+          0,
+          0
+        ],
+        "bank_name": [
+          0,
+          0,
+          0
+        ],
+        "bank_account_number": [
+          0,
+          0,
+          0
+        ],
+        "iban": [
+          0,
+          0,
+          0
+        ],
+        "vehicle_name": [
+          0,
+          0,
+          0
+        ],
+        "manufacturing_year": [
+          0,
+          0,
+          0
+        ],
+        "license_plate": [
+          0,
+          0,
+          0
+        ],
+        "driver_name": [
+          0,
+          0,
+          0
+        ],
+        "driver_national_id": [
+          0,
+          0,
+          0
+        ],
+        "insurance_policy_number": [
+          0,
+          0,
+          0
+        ],
+        "insurance_expiration_date": [
+          0,
+          0,
+          0
+        ],
+        "monthly_rental_amount": [
+          0,
+          0,
+          0
+        ],
+        "number_of_services": [
+          0,
+          0,
+          0
+        ],
+        "unit_price": [
+          0,
+          0,
+          0
+        ],
+        "total_contract_amount": [
+          0,
+          0,
+          0
+        ],
+        "obligations": [
+          0,
+          0,
+          0
+        ],
+        "special_agreements": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end_to_end_ms": 91777.1012510002,
+      "processing_ms": 1.7358000004605856,
+      "peak_torch_allocated_bytes": 9241243136.0,
+      "raw_text": "",
+      "populated_fields": {},
+      "form_matches_result": true,
+      "fixture_sha256": "3ce978566f5162e026abf554be3cbc43114309ea9df7c25c31b6c0283b1dcc6a",
+      "alternate_audio_fixture": false,
+      "application_status_code": 422,
+      "expected_application_status_code": 422
+    }
+  ],
+  "request_errors": [],
+  "revision": "1ba4a17cdf8a0a9598b87f0a37a00439fe59c8f2",
+  "measurement_date": "2026-12-13"
+}

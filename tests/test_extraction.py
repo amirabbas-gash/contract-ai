@@ -88,6 +88,27 @@ def test_labeled_money_accepts_units_wrapped_to_the_next_line():
     assert result.fields.total_contract_amount == Money(amount="25000000", currency="toman")
 
 
+def test_readable_form_rows_survive_unreadable_or_conflicting_amounts():
+    from app.extraction import extract
+
+    text = (
+        "قرارداد سرویس ایاب و ذهاب کارکنان\n"
+        "نام پروژه: سرویس سرو\nنام راننده: علی امید\nنام خودرو: مینی بوس\n"
+        "اجاره ماهانه: ۸٬۰۰۰٬۰۰۰\n"
+        "مبلغ کل قرارداد: ۲۰٬۰۰۰٬۰۰۰\n تومان\n"
+        "مبلغ کل قرارداد: ۲۵٬۰۰۰٬۰۰۰ تومان"
+    )
+    metrics = {}
+    result = extract(None, text, metrics)
+    assert result.fields.project_name == "سرویس سرو"
+    assert result.fields.driver_name == "علی امید"
+    assert result.fields.vehicle_name == "مینی بوس"
+    assert result.fields.lessor_name is None
+    assert result.fields.total_contract_amount is None
+    assert set(result.conflicts) == {"monthly_rental_amount", "total_contract_amount"}
+    assert metrics["labeled_form"] == 1
+
+
 def test_accepts_a_single_json_markdown_fence():
     assert decode('```json\n{"fields":{"project_name":"بهار"}}\n```').fields.project_name == "بهار"
     with pytest.raises(ValueError):
