@@ -171,13 +171,16 @@ class Runtime:
         self.format_tokenizers[name] = build_token_enforcer_tokenizer_data(tokenizer)
 
     def json_constraint(self, name, include_transcript):
-        from lmformatenforcer import JsonSchemaParser
-        from lmformatenforcer.integrations.transformers import (
-            build_transformers_prefix_allowed_tokens_fn,
-        )
+        from lmformatenforcer import CharacterLevelParserConfig, JsonSchemaParser
+        from lmformatenforcer.tokenenforcer import TokenEnforcer
 
-        parser = JsonSchemaParser(generation_schema(include_transcript=include_transcript))
-        return build_transformers_prefix_allowed_tokens_fn(self.format_tokenizers[name], parser)
+        tokenizer_data = self.format_tokenizers[name]
+        # LMFE caches the free-text alphabet at construction time.
+        parser = JsonSchemaParser(
+            generation_schema(include_transcript=include_transcript),
+            config=CharacterLevelParserConfig(alphabet=tokenizer_data.tokenizer_alphabet),
+        )
+        return TokenEnforcer(tokenizer_data, parser)
 
     def _load_speech(self):
         import ctranslate2
@@ -257,8 +260,8 @@ class Runtime:
         if structured:
             constraint = self.json_constraint(name, image is not None)
 
-            def allow_completion_tokens(batch, sequence):
-                return constraint(batch, sequence[length:])
+            def allow_completion_tokens(_batch, sequence):
+                return constraint.get_allowed_tokens(sequence[length:].tolist()).allowed_tokens
 
             generation_options["prefix_allowed_tokens_fn"] = allow_completion_tokens
         with self.torch.inference_mode():

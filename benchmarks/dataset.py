@@ -149,10 +149,10 @@ def generate(root=ROOT, *, include_audio=True):
         scan.new_page(width=595, height=842).insert_image(
             pymupdf.Rect(0, 0, 595, 842), stream=buffer.getvalue()
         )
-        (root / "scan.pdf").write_bytes(scan.tobytes())
+        (root / "scan.pdf").write_bytes(scan.tobytes(deflate=True))
         with pymupdf.open(stream=full_pdf, filetype="pdf") as mixed:
             mixed.insert_pdf(scan)
-            (root / "mixed.pdf").write_bytes(mixed.tobytes())
+            (root / "mixed.pdf").write_bytes(mixed.tobytes(deflate=True))
     add("scan.pdf", "document", SHORT_FIELDS, group="scan", direct=True, warning_fields=ambiguous)
 
     # These two pages disagree deliberately. Shared nonconflicting fields should survive.

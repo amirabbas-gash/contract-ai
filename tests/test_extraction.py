@@ -74,9 +74,10 @@ def test_generation_schema_allows_persian_fields_and_requires_the_envelope(with_
     import json
     from string import printable
 
-    from lmformatenforcer import CharacterLevelParserConfig, JsonSchemaParser
+    from lmformatenforcer.tokenenforcer import TokenEnforcerTokenizerData
 
-    from app.schemas import generation_schema
+    from app.config import Settings
+    from app.runtime import Runtime
 
     output = {
         "fields": {"project_name": "بهار", "unit_price": {"amount": "1250", "currency": "rial"}},
@@ -85,12 +86,21 @@ def test_generation_schema_allows_persian_fields_and_requires_the_envelope(with_
     if with_transcript:
         output["raw_text"] = "نام پروژه: بهار"
     payload = json.dumps(output, ensure_ascii=False)
-    parser = JsonSchemaParser(
-        generation_schema(include_transcript=with_transcript),
-        config=CharacterLevelParserConfig(alphabet=printable + "ابهارمپژون:"),
+    alphabet = list(dict.fromkeys(printable + payload))
+    eos = len(alphabet)
+    runtime = Runtime(Settings())
+    runtime.format_tokenizers["vision"] = TokenEnforcerTokenizerData(
+        [(index, character, False) for index, character in enumerate(alphabet)],
+        lambda ids: "".join(alphabet[index] for index in ids),
+        eos,
+        False,
+        eos + 1,
     )
+    constraint = runtime.json_constraint("vision", with_transcript)
+    prefix = []
     for character in payload:
-        assert character in parser.get_allowed_characters()
-        parser = parser.add_character(character)
-    assert parser.can_end()
+        token = alphabet.index(character)
+        assert token in constraint.get_allowed_tokens(prefix).allowed_tokens
+        prefix.append(token)
+    assert eos in constraint.get_allowed_tokens(prefix).allowed_tokens
     assert decode(payload).fields.project_name == "بهار"
