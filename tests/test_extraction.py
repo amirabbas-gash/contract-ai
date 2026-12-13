@@ -109,6 +109,21 @@ def test_readable_form_rows_survive_unreadable_or_conflicting_amounts():
     assert metrics["labeled_form"] == 1
 
 
+def test_cpu_ocr_can_recognize_transport_form_with_unreadable_title():
+    from app.extraction import extract_labeled_form
+
+    text = "نام پروژه: سرویس سرو\nنام راننده: علی امید\nنام خودرو: مینی‌بوس"
+    form = extract_labeled_form(text, allow_missing_title=True)
+    assert form.fields.driver_name == "علی امید"
+    assert extract_labeled_form(text) is None
+    assert (
+        extract_labeled_form(
+            "نام پروژه: سرویس سرو\nنام موجر: علی امید\nنام بانک: نمونه", allow_missing_title=True
+        )
+        is None
+    )
+
+
 def test_accepts_a_single_json_markdown_fence():
     assert decode('```json\n{"fields":{"project_name":"بهار"}}\n```').fields.project_name == "بهار"
     with pytest.raises(ValueError):

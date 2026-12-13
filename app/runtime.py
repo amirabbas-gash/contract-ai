@@ -21,6 +21,14 @@ logger = logging.getLogger(__name__)
 GIB = 1024**3
 
 
+def create_runtime(settings):
+    if settings.device == "cpu":
+        from app.cpu import CpuRuntime
+
+        return CpuRuntime(settings)
+    return Runtime(settings)
+
+
 class Runtime:
     def __init__(self, settings):
         self.settings = settings
@@ -129,7 +137,8 @@ class Runtime:
             logger.exception("Model initialization or warm-up failed for %s", name)
             self.models.pop(name, None)
             self.failures[name] = "بارگیری یا آماده‌سازی مدل ناموفق بود."
-            self.torch.cuda.empty_cache()
+            if self.torch is not None:
+                self.torch.cuda.empty_cache()
 
     def _load_transformer(self, name, dtype, quantized):
         from transformers import AutoModelForCausalLM, AutoProcessor, AutoTokenizer, BitsAndBytesConfig

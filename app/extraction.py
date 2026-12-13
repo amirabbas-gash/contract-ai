@@ -50,12 +50,16 @@ def decode(raw: str) -> ModelOutput:
     return ModelOutput.model_validate(json.loads(raw, object_pairs_hook=unique_keys))
 
 
-def extract_labeled_form(text):
+def extract_labeled_form(text, *, allow_missing_title=False):
     source = normalize(text)
-    if not source.startswith("قرارداد سرویس ایاب و ذهاب") or "\n\nقرارداد " in source:
+    if "\n\nقرارداد " in source:
         return None
     labels = list(FORM_ROW.finditer(source))
-    if len({FORM_FIELDS.get(row["label"].strip()) for row in labels} - {None}) < 3:
+    keys = {FORM_FIELDS.get(row["label"].strip()) for row in labels} - {None}
+    if len(keys) < 3:
+        return None
+    has_title = source.startswith("قرارداد سرویس ایاب و ذهاب")
+    if not has_title and not (allow_missing_title and {"vehicle_name", "driver_name"} <= keys):
         return None
     fields, conflicts = {}, set()
     for index, row in enumerate(labels):
@@ -89,7 +93,8 @@ def extract(runtime, text, metrics, *, image=None):
         raise InputError("text_too_long", "متن سند از حد مجاز طولانی‌تر است.")
     if image is None:
         started = perf_counter()
-        labeled = extract_labeled_form(text)
+        cpu_scan = "ocr_ms" in metrics and runtime.settings.device == "cpu"
+        labeled = extract_labeled_form(text, allow_missing_title=cpu_scan)
         if labeled is not None:
             metrics["labeled_form"] = 1.0
             metrics["extraction_ms"] = (perf_counter() - started) * 1000

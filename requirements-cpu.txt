@@ -1,0 +1,15 @@
+anyio==4.12.1
+av==16.1.0
+ctranslate2==4.6.3
+fastapi==0.135.1
+faster-whisper==1.2.1
+gradio==6.15.0
+huggingface-hub==1.33.0
+llama-cpp-python==0.3.19
+numpy==2.2.6
+Pillow==12.2.0
+pydantic==2.12.5
+PyMuPDF==1.27.2.3
+python-multipart==0.0.34
+starlette==0.52.1
+uvicorn==0.41.0

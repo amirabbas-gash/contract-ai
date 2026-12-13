@@ -92,6 +92,22 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 - [Public GitHub source](https://github.com/amirabbas-gash/contract-ai)
 - [Colab T4 evaluation notebook](https://colab.research.google.com/drive/1SPPKfka4oBTh1TjK6zXYQrBs2X3-8csM)
 
+### Free CPU container
+
+`Dockerfile.cpu` runs the same FastAPI application and Persian Gradio form with Tesseract Persian OCR, INT8 Whisper Large-v3-Turbo, and Qwen2.5 1.5B Q4_K_M constrained to the contract schema by llama.cpp. It downloads roughly 2 GB of pinned weights at first startup. The container defaults to `CONTRACT_DEVICE=cpu`. Use a persistent Hugging Face model cache to reuse downloads between launches. Scan-derived amounts require review.
+
+```bash
+docker build -f Dockerfile.cpu -t contract-ai:cpu .
+docker run --name contract-ai --restart unless-stopped -p 7860:7860 \
+  -v contract-ai-cpu-models:/home/user/.cache/huggingface contract-ai:cpu
+```
+
+In a free Lightning AI CPU Studio, expose port `7860` using the Port Viewer with public visibility. Check `/ready` before testing the public link from a signed-out client. Free Studios have a four-hour restart limit. [Lightning AI public ports](https://lightning.ai/docs/platform/build/ai-studio/deploy-on-public-ports) · [Free Studio limits](https://platform.lightning.ai/pricing)
+
+Local CPU component checks on synthetic inputs populated all three expected native and scanned PDF fields and flagged both uncertain prices. Processing took about 9 ms for the native PDF and 226 ms for the scan. The two 7–8 second audio clips took about 16 seconds each to transcribe. The transcripts preserved a clearly spoken rental amount and included spelling mistakes. Public CPU deployment and its latency are pending.
+
+### Dedicated GPU container
+
 The source is published on GitHub and the free Gradio Space is public. Colab assigned a T4 for development. Docker and dedicated GPU hosting were disabled on the connected Hugging Face account. The Docker image built successfully on Modal, but Modal rejected GPU deployment because the workspace has no payment method on file.
 
 1. Authenticate the official Modal CLI against a workspace with GPU access using `modal setup`. Set the measured `CONTRACT_*` environment variables before deploying. The default target is a single T4 with a cached model volume and scale-to-zero after 60 idle seconds. `CONTRACT_MODAL_GPU` overrides the GPU type. [Modal GPU configuration](https://modal.com/docs/guide/gpu)

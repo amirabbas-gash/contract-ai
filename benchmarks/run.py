@@ -181,15 +181,16 @@ def run_local(name, root, cases, repeats, compare_direct=True):
     from dataclasses import asdict
 
     from app.main import process
-    from app.runtime import Runtime
+    from app.runtime import create_runtime
 
     settings = CONFIGS[name] or Settings.from_env()
+    compare_direct = compare_direct and settings.device == "cuda"
     # Keep the standard arm fixed even when the server is configured for direct extraction.
     if compare_direct and settings.vision_pipeline == "direct":
         from dataclasses import replace
 
         settings = replace(settings, vision_pipeline="ocr")
-    runtime = Runtime(settings)
+    runtime = create_runtime(settings)
     runtime.initialize()
     info = {
         "configuration": name,
@@ -281,7 +282,7 @@ def main():
     report["repeats"] = args.repeats
     args.output.parent.mkdir(exist_ok=True, parents=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {args.output}. GPU measurements available: {report['measured']}")
+    print(f"Saved {args.output}. Measurements available: {report['measured']}")
     if not report["measured"]:
         raise SystemExit(2)
 

@@ -12,16 +12,18 @@ from starlette.exceptions import HTTPException
 from app import document, speech
 from app.config import MAX_UPLOAD, Settings
 from app.extraction import extract, ocr
-from app.runtime import PeakMemory, Runtime
-from app.schemas import LABELS, InputError, Result
+from app.runtime import PeakMemory, create_runtime
+from app.schemas import LABELS, MONEY_FIELDS, InputError, Result
 
 logger = logging.getLogger(__name__)
 
 
-def runtime_error(exc):
+def runtime_error(exc, device="cuda"):
     if isinstance(exc, InputError):
         return exc
-    if "out of memory" in str(exc).lower():
+    if isinstance(exc, MemoryError) or "out of memory" in str(exc).lower():
+        if device == "cpu":
+            return InputError("cpu_oom", "حافظهٔ سرور کافی نبود. فایل کوچک‌تری ارسال کنید.", 503)
         return InputError(
             "gpu_oom", "حافظهٔ GPU کافی نبود. سند کوتاه‌تر یا تصویر کوچک‌تری ارسال کنید.", 503
         )
@@ -79,7 +81,7 @@ def process(runtime, kind, filename, data, *, direct=False):
                                 InputError("unreadable_page", f"متن خواندنی در صفحه {page_no} پیدا نشد.")
                             )
                     except Exception as exc:
-                        error = runtime_error(exc)
+                        error = runtime_error(exc, runtime.settings.device)
                         issues.append(InputError(error.code, f"صفحه {page_no} — {error}", error.status))
                 if native and (not text or native not in text):
                     pieces.append(native)
@@ -89,7 +91,7 @@ def process(runtime, kind, filename, data, *, direct=False):
             try:
                 speech.transcribe(runtime, filename, data, result.metrics, pieces)
             except Exception as exc:
-                issues.append(runtime_error(exc))
+                issues.append(runtime_error(exc, runtime.settings.device))
         result.raw_text = "\n\n".join(pieces)
         result.warnings.extend(str(issue) for issue in issues)
         if not result.raw_text:
@@ -100,6 +102,13 @@ def process(runtime, kind, filename, data, *, direct=False):
         output = direct_output or extract(runtime, result.raw_text, result.metrics)
         result.fields = output.fields
         result.warnings.extend(f"مقدار مبهم یا متناقض — {LABELS[key]}" for key in output.conflicts)
+        review_ocr = (
+            runtime.settings.device == "cpu"
+            and "ocr_ms" in result.metrics
+            and any(getattr(result.fields, key) is not None for key in MONEY_FIELDS)
+        )
+        if review_ocr:
+            result.warnings.append("پیش از استفاده، مبالغ خوانده‌شده را با تصویر سند مقایسه کنید.")
         result.missing_fields = [
             key for key, value in result.fields.model_dump().items() if value is None
         ]
@@ -108,9 +117,11 @@ def process(runtime, kind, filename, data, *, direct=False):
         elif len(result.missing_fields) == len(LABELS):
             result.error_code = "no_contract_fields"
             result.message = "اطلاعات قابل استخراجی برای فرم قرارداد سرویس پیدا نشد."
-        result.status = "partial" if issues or output.conflicts or result.error_code else "success"
+        result.status = (
+            "partial" if issues or output.conflicts or result.error_code or review_ocr else "success"
+        )
     except Exception as exc:
-        error = runtime_error(exc)
+        error = runtime_error(exc, runtime.settings.device)
         result.raw_text = "\n\n".join(pieces)
         result.error_code, result.message = error.code, str(error)
         status_code = error.status
@@ -174,7 +185,7 @@ class LimitExtractionBody:
 
 
 def create_app(runtime=None, *, with_ui=True):
-    runtime = runtime if runtime is not None else Runtime(Settings.from_env())
+    runtime = runtime if runtime is not None else create_runtime(Settings.from_env())
 
     @asynccontextmanager
     async def lifespan(app):

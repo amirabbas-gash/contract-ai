@@ -24,8 +24,11 @@ class Settings:
     speech_compute: str = "auto"
     beam: int = 1
     vision_pipeline: str = "ocr"
+    device: str = "cuda"
 
     def __post_init__(self):
+        if self.device not in {"cuda", "cpu"}:
+            raise ValueError("CONTRACT_DEVICE must be cuda or cpu")
         if self.quantization not in {"auto", "none", "4bit"}:
             raise ValueError("CONTRACT_QUANTIZATION must be auto, none or 4bit")
         if self.text_backend not in {"vl", "separate"}:
@@ -45,4 +48,5 @@ class Settings:
             speech_compute=os.getenv("CONTRACT_SPEECH_COMPUTE", "auto"),
             beam=int(os.getenv("CONTRACT_BEAM", "1")),
             vision_pipeline=os.getenv("CONTRACT_VISION_PIPELINE", "ocr"),
+            device=os.getenv("CONTRACT_DEVICE", "cuda"),
         )
