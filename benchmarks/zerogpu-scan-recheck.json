@@ -1,0 +1,284 @@
+{
+  "deployment": "https://khodeamirabbas-contract-ai.hf.space",
+  "public_config_status": 200,
+  "provider": "Hugging Face ZeroGPU",
+  "requested_repeats": 1,
+  "summary": {
+    "n": 0,
+    "n_valid": 0,
+    "unique_inputs": 0,
+    "extraction_success_rate": null,
+    "invalid_handling_rate": null,
+    "json_validation": {
+      "n": 0,
+      "first_pass_rate": null,
+      "final_rate": null
+    },
+    "field_scores": {
+      "project_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "start_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "end_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "rental_duration": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "lessor_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "lessor_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "phone": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "bank_account_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "iban": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "vehicle_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "manufacturing_year": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "license_plate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "driver_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "driver_national_id": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_policy_number": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "insurance_expiration_date": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "monthly_rental_amount": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "number_of_services": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "unit_price": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "total_contract_amount": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "obligations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "special_agreements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "micro": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "measurements": {
+      "end_to_end_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "processing_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "pdf_parse_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "image_decode_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "ocr_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "audio_decode_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "transcription_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "extraction_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "tokens_per_second": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "audio_real_time_factor": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "peak_device_vram_bytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "peak_torch_allocated_bytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "max_peak_device_vram_bytes": null
+  },
+  "requests": [],
+  "request_errors": [
+    {
+      "file": "scan.pdf",
+      "error": "TimeoutError"
+    }
+  ],
+  "revision": "8b5201da1137bdfc5bbf1ecf971e92d66271812c",
+  "measurement_date": "2026-12-13"
+}
