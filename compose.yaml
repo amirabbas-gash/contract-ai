@@ -1,0 +1,13 @@
+services:
+  app:
+    image: contract-ai:local
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - HF_TOKEN
+    volumes:
+      - model-cache:/home/user/.cache/huggingface
+
+volumes:
+  model-cache:
