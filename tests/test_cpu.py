@@ -74,3 +74,28 @@ def test_cpu_grammar_only_allows_fields_with_source_labels():
         "monthly_rental_amount",
     }
     assert cpu.schema_for_source("متن نامرتبط") is None
+
+
+def test_audio_extraction_allows_fields_without_exact_labels():
+    import json
+
+    from app.cpu import CpuRuntime
+    from app.extraction import extract
+
+    class Model:
+        def tokenize(self, *args, **kwargs):
+            return []
+
+        def create_chat_completion(self, **kwargs):
+            schema = kwargs["response_format"]["schema"]
+            assert "driver_name" in schema["$defs"]["Contract"]["properties"]
+            assert "driver_name" in schema["properties"]["conflicts"]["items"]["enum"]
+            assert "conversational wording" in kwargs["messages"][0]["content"]
+            return {"choices": [{"message": {"content": json.dumps(
+                {"fields": {"driver_name": "علی"}, "conflicts": []}, ensure_ascii=False
+            )}}], "usage": {"completion_tokens": 10}}
+
+    runtime = CpuRuntime(Settings(device="cpu"))
+    runtime.models["text"] = Model()
+    result = extract(runtime, "راننده این سرویس علی است", {}, source_type="audio")
+    assert result.fields.driver_name == "علی"

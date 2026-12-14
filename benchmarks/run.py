@@ -1,4 +1,4 @@
-"""Run GPU or deployed HTTP benchmarks on the same synthetic Persian corpus."""
+"""Run CPU or deployed HTTP benchmarks on the same synthetic Persian corpus."""
 
 import argparse
 import json
@@ -12,14 +12,7 @@ from app.config import Settings
 from app.schemas import LABELS, Result, normalize
 from benchmarks.dataset import ROOT, generate
 
-CONFIGS = {
-    "shared-fp16": Settings(speech_compute="float16"),
-    "shared-beam3": Settings(speech_compute="float16", beam=3),
-    "shared-int8": Settings(speech_compute="int8_float16"),
-    "separate-text": Settings(text_backend="separate", speech_compute="float16"),
-    "shared-4bit": Settings(quantization="4bit", speech_compute="float16"),
-    "current": None,
-}
+CONFIGS = {"current": None}
 METRICS = (
     "end_to_end_ms",
     "processing_ms",
@@ -31,8 +24,6 @@ METRICS = (
     "extraction_ms",
     "tokens_per_second",
     "audio_real_time_factor",
-    "peak_device_vram_bytes",
-    "peak_torch_allocated_bytes",
 )
 
 
@@ -105,10 +96,6 @@ def summarize(rows):
         "field_scores": {key: prf(value) for key, value in counts.items()},
         "micro": prf([sum(values[i] for values in counts.values()) for i in range(3)]),
         "measurements": {key: stats([r[key] for r in rows if key in r]) for key in METRICS},
-        "max_peak_device_vram_bytes": max(
-            (row["peak_device_vram_bytes"] for row in rows if "peak_device_vram_bytes" in row),
-            default=None,
-        ),
     }
 
 
@@ -142,9 +129,9 @@ def row_for(invoke, data_root, case, *, direct=False, cold=False):
         "processing_ms": result.latency_ms,
         **result.metrics,
     }
-    gpu_generation_ms = row.get("extraction_ms", 0) + row.get("ocr_ms", 0)
-    if row.get("generation_tokens") and gpu_generation_ms:
-        row["tokens_per_second"] = row["generation_tokens"] * 1000 / gpu_generation_ms
+    generation_ms = row.get("extraction_ms", 0) + row.get("ocr_ms", 0)
+    if row.get("generation_tokens") and generation_ms:
+        row["tokens_per_second"] = row["generation_tokens"] * 1000 / generation_ms
     if row.get("audio_seconds") and "transcription_ms" in row:
         row["audio_real_time_factor"] = row["transcription_ms"] / 1000 / row["audio_seconds"]
     return row
@@ -184,12 +171,7 @@ def run_local(name, root, cases, repeats, compare_direct=True):
     from app.runtime import create_runtime
 
     settings = CONFIGS[name] or Settings.from_env()
-    compare_direct = compare_direct and settings.device == "cuda"
-    # Keep the standard arm fixed even when the server is configured for direct extraction.
-    if compare_direct and settings.vision_pipeline == "direct":
-        from dataclasses import replace
-
-        settings = replace(settings, vision_pipeline="ocr")
+    compare_direct = False
     runtime = create_runtime(settings)
     runtime.initialize()
     info = {
@@ -206,10 +188,8 @@ def run_local(name, root, cases, repeats, compare_direct=True):
         return {**info, "measured": False}
 
     def invoke(kind, filename, data, direct):
-        runtime.sync()
         start = perf_counter()
         result, status = process(runtime, kind, filename, data, direct=direct)
-        runtime.sync()
         return result, status, (perf_counter() - start) * 1000
 
     report = run_cases(invoke, root, cases, repeats, compare_direct)

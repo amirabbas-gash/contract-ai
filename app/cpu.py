@@ -5,23 +5,22 @@ import json
 import os
 import shutil
 import subprocess
-from dataclasses import replace
 from copy import deepcopy
 
 from app.runtime import Runtime
 from app.schemas import LABELS, InputError, generation_schema, normalize
 
-CPU_TEXT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
-CPU_TEXT_REVISION = "91cad51"
-CPU_TEXT_FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
-CPU_SPEECH_MODEL = "Zoont/faster-whisper-large-v3-turbo-int8-ct2"
-CPU_SPEECH_REVISION = "846f747"
+CPU_TEXT_MODEL = "Qwen/Qwen2.5-3B-Instruct-GGUF"
+CPU_TEXT_REVISION = "7dabda4d13d513e3e842b20f0d435c732f172cbe"
+CPU_TEXT_FILE = "qwen2.5-3b-instruct-q4_k_m.gguf"
+CPU_SPEECH_MODEL = "Systran/faster-whisper-large-v3"
+CPU_SPEECH_REVISION = "edaa852ec7e145841d8ffdb056a99866b5f0a478"
 CONTEXT = 4096
 
 
 class CpuRuntime(Runtime):
     def __init__(self, settings):
-        super().__init__(replace(settings, text_backend="separate", vision_pipeline="ocr"))
+        super().__init__(settings)
         self.threads = min(4, os.cpu_count() or 1)
         self.response_schema = generation_schema(include_transcript=False)
         # llama.cpp expands long bounded string repetitions into nested grammar rules.
@@ -112,9 +111,11 @@ class CpuRuntime(Runtime):
 
         schema = self.response_schema
         if source.startswith('{"source_text":'):
-            schema = self.schema_for_source(json.loads(source)["source_text"])
-            if schema is None:
-                return '{"fields":{},"conflicts":[]}', 0
+            payload = json.loads(source)
+            if payload.get("source_type") != "audio":
+                schema = self.schema_for_source(payload["source_text"])
+                if schema is None:
+                    return '{"fields":{},"conflicts":[]}', 0
         model = self._get("text")
         source = source.replace("<|", "‹|")
         max_tokens = min(max_tokens, 640)

@@ -12,21 +12,17 @@ from starlette.exceptions import HTTPException
 from app import document, speech
 from app.config import MAX_UPLOAD, Settings
 from app.extraction import extract, ocr
-from app.runtime import PeakMemory, create_runtime
+from app.runtime import create_runtime
 from app.schemas import LABELS, MONEY_FIELDS, InputError, Result
 
 logger = logging.getLogger(__name__)
 
 
-def runtime_error(exc, device="cuda"):
+def runtime_error(exc, device="cpu"):
     if isinstance(exc, InputError):
         return exc
     if isinstance(exc, MemoryError) or "out of memory" in str(exc).lower():
-        if device == "cpu":
-            return InputError("cpu_oom", "حافظهٔ سرور کافی نبود. فایل کوچک‌تری ارسال کنید.", 503)
-        return InputError(
-            "gpu_oom", "حافظهٔ GPU کافی نبود. سند کوتاه‌تر یا تصویر کوچک‌تری ارسال کنید.", 503
-        )
+        return InputError("cpu_oom", "حافظهٔ سرور کافی نبود. فایل کوچک‌تری ارسال کنید.", 503)
     logger.exception("Unexpected processing failure")
     return InputError("processing_failed", "پردازش با خطای داخلی روبرو شد.", 500)
 
@@ -37,18 +33,15 @@ def process(runtime, kind, filename, data, *, direct=False):
     pieces = []
     issues = []
     acquired = False
-    monitor = None
     status_code = 200
     try:
         if runtime.phase == "starting":
             raise InputError("models_starting", "مدل‌ها در حال آماده‌سازی هستند.", 503)
+        if not runtime.ready:
+            raise InputError("models_unavailable", "آماده‌سازی مدل‌ها ناموفق بود. گزارش سرور را بررسی کنید.", 503)
         if not runtime.lock.acquire(blocking=False):
             raise InputError("busy", "سامانه در حال پردازش است. دوباره تلاش کنید.", 429)
         acquired = True
-        monitor = PeakMemory(runtime.memory_sampler)
-        monitor.start()
-        if runtime.torch is not None:
-            runtime.torch.cuda.reset_peak_memory_stats()
         direct_output = None
         if kind == "document":
             for page_no, native, image, issue, single_page in document.pages(
@@ -99,7 +92,7 @@ def process(runtime, kind, filename, data, *, direct=False):
                 raise issues[0]
             code = "empty_document" if kind == "document" else "empty_audio"
             raise InputError(code, "متن خواندنی یا گفتار قابل تشخیص پیدا نشد.")
-        output = direct_output or extract(runtime, result.raw_text, result.metrics)
+        output = direct_output or extract(runtime, result.raw_text, result.metrics, source_type=kind)
         result.fields = output.fields
         result.warnings.extend(f"مقدار مبهم یا متناقض — {LABELS[key]}" for key in output.conflicts)
         review_ocr = (
@@ -127,17 +120,7 @@ def process(runtime, kind, filename, data, *, direct=False):
         status_code = error.status
     finally:
         if acquired:
-            try:
-                if monitor is not None:
-                    peak = monitor.finish()
-                    if peak is not None:
-                        result.metrics["peak_device_vram_bytes"] = peak
-                if runtime.torch is not None:
-                    result.metrics["peak_torch_allocated_bytes"] = (
-                        runtime.torch.cuda.max_memory_allocated()
-                    )
-            finally:
-                runtime.lock.release()
+            runtime.lock.release()
         result.latency_ms = (perf_counter() - started) * 1000
     return result, status_code
 

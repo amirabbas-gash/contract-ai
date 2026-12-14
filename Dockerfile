@@ -1,5 +1,10 @@
 
-FROM python:3.12.12-slim-bookworm
+FROM docker.iranserver.com/library/python:3.12.12-slim-bookworm
+
+RUN sed -i \
+    -e 's|http://deb.debian.org/debian-security|https://mirror.iranserver.com/debian-security|g' \
+    -e 's|http://deb.debian.org/debian|https://mirror.iranserver.com/debian|g' \
+    /etc/apt/sources.list.d/debian.sources
 
 ENV CONTRACT_DEVICE=cpu \
     PYTHONUNBUFFERED=1 \
@@ -11,7 +16,8 @@ ENV CONTRACT_DEVICE=cpu \
     GRADIO_TEMP_DIR=/home/user/gradio \
     GRADIO_ANALYTICS_ENABLED=False
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update --error-on=any && \
+    apt-get install -y --no-install-recommends \
     libgomp1 \
     libglib2.0-0 \
     espeak-ng \

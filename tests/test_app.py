@@ -24,7 +24,7 @@ class FakeRuntime(Runtime):
     def generate(self, system, source, *, image=None, max_tokens, structured=False):
         self.calls.append("extraction" if structured else "ocr")
         if self.failure == "all" or (self.failure == "ocr" and not structured):
-            raise RuntimeError("CUDA out of memory")
+            raise RuntimeError("out of memory")
         if self.failure == "json" and structured:
             return "bad JSON", 2
         if self.failure == "empty" and structured:
@@ -36,7 +36,7 @@ class FakeRuntime(Runtime):
     def transcribe(self, audio):
         yield SimpleNamespace(text="نام پروژه بهار")
         if self.failure == "audio":
-            raise RuntimeError("CUDA out of memory")
+            raise RuntimeError("out of memory")
 
 
 def pdf(*, native=True, scan=False):
@@ -108,7 +108,7 @@ def test_failed_ocr_preserves_other_pages_and_fields(service):
     runtime.failure = "ocr"
     result = upload(client, "document", "mixed.pdf", pdf(scan=True)).json()
     assert result["status"] == "partial"
-    assert result["error_code"] == "gpu_oom"
+    assert result["error_code"] == "cpu_oom"
     assert result["fields"]["project_name"] == "بهار"
     assert "Bahar" in result["raw_text"]
 
@@ -148,11 +148,40 @@ def test_busy_and_readiness_with_consistent_errors(service):
     response = upload(client, "document", "native.pdf", pdf())
     assert response.status_code == 503
     assert response.json()["error_code"] == "models_starting"
+    runtime.phase = "unavailable"
+    response = upload(client, "document", "native.pdf", pdf())
+    assert response.status_code == 503
+    assert response.json()["error_code"] == "models_unavailable"
+    assert runtime.calls == []
     runtime.phase = "ready"
     with runtime.lock:
         response = upload(client, "document", "native.pdf", pdf())
     assert response.status_code == 429
     assert response.json()["error_code"] == "busy"
+
+
+def test_ui_enables_submission_only_when_models_ready():
+    from app.main import process
+    from app.ui import build_ui
+
+    runtime = FakeRuntime()
+    runtime.phase = "starting"
+    demo, _ = build_ui(runtime, process)
+    buttons = [component for component in demo.config["components"]
+               if component["type"] == "button" and component["props"].get("value") in
+               {"پردازش سند", "پردازش صوت"}]
+    assert len(buttons) == 2
+    assert all(button["props"]["interactive"] is False for button in buttons)
+    check = next(event.fn for event in demo.fns.values() if event.fn.__name__ == "check_readiness")
+    assert "منتظر" in check()[0]
+    runtime.phase = "ready"
+    _, document_button, audio_button, timer = check()
+    assert document_button["interactive"] and audio_button["interactive"]
+    assert timer["active"] is False
+    runtime.phase = "unavailable"
+    _, document_button, audio_button, timer = check()
+    assert not document_button["interactive"] and not audio_button["interactive"]
+    assert timer["active"] is False
 
 
 def test_manual_values_are_preserved():
@@ -202,24 +231,3 @@ def test_direct_image_returns_fields_and_raw_transcript():
     assert result.raw_text == "نام پروژه: بهار"
     assert result.fields.project_name == "بهار"
     assert "ocr_ms" not in result.metrics
-
-
-def test_zerogpu_ui_has_queued_public_extraction_callbacks():
-    from app.main import process
-    from app.ui import build_ui
-
-    wrapped = []
-
-    def wrap(callback):
-        wrapped.append(callback.__name__)
-        return callback
-
-    demo, _ = build_ui(FakeRuntime(), process, gpu_callback=wrap)
-    endpoints = {
-        event["api_name"]: event
-        for event in demo.config["dependencies"]
-        if event["api_name"] in {"extract_document", "extract_audio"}
-    }
-    assert wrapped == ["run_doc", "run_audio"]
-    assert endpoints.keys() == {"extract_document", "extract_audio"}
-    assert all(event["queue"] for event in endpoints.values())

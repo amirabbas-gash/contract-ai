@@ -30,7 +30,7 @@ def merge_fields(fields, current):
     return values, warnings
 
 
-def build_ui(runtime, process, *, gpu_callback=None):
+def build_ui(runtime, process):
     title = "استخراج اطلاعات قرارداد سرویس ایاب و ذهاب"
     sample_root = Path(__file__).resolve().parents[1] / "benchmarks" / "generated"
     samples = {
@@ -49,6 +49,8 @@ def build_ui(runtime, process, *, gpu_callback=None):
                 with gr.Row():
                     for label, path in samples.items():
                         gr.DownloadButton(label=label, value=path, size="sm")
+            readiness = gr.Markdown("مدل‌ها در حال آماده‌سازی هستند؛ لطفاً منتظر بمانید.")
+            readiness_timer = gr.Timer(2)
             with gr.Tabs():
                 with gr.Tab("سند"):
                     doc = gr.File(
@@ -56,7 +58,7 @@ def build_ui(runtime, process, *, gpu_callback=None):
                         type="filepath",
                         file_types=[".pdf", ".png", ".jpg", ".jpeg", ".webp"],
                     )
-                    doc_button = gr.Button("پردازش سند", variant="primary")
+                    doc_button = gr.Button("پردازش سند", variant="primary", interactive=False)
                 with gr.Tab("صوت"):
                     recording = gr.Audio(
                         label="ضبط با میکروفون",
@@ -68,13 +70,12 @@ def build_ui(runtime, process, *, gpu_callback=None):
                         type="filepath",
                         file_types=[".wav", ".mp3", ".flac", ".m4a", ".webm", ".mp4", ".ogg", ".opus"],
                     )
-                    audio_button = gr.Button("پردازش صوت", variant="primary")
+                    audio_button = gr.Button("پردازش صوت", variant="primary", interactive=False)
             with gr.Row():
                 status = gr.Textbox(label="وضعیت پردازش", interactive=False)
                 latency = gr.Textbox(label="زمان پردازش (میلی‌ثانیه)", interactive=False)
             warnings = gr.Textbox(label="هشدارها", interactive=False, lines=2)
             raw = gr.Textbox(label="متن استخراج‌شده یا رونوشت صوت", interactive=False, lines=5)
-            metadata = gr.JSON(label="نتیجهٔ معتبر", visible=False) if gpu_callback else None
             fields = {}
             gr.Markdown("برای جایگزینی یک مقدار، ابتدا آن را پاک کنید یا یک فرم تازه باز کنید.")
             reset = gr.Button("فرم تازه")
@@ -90,10 +91,27 @@ def build_ui(runtime, process, *, gpu_callback=None):
                             )
 
         display_outputs = [status, latency, warnings, raw]
-        if metadata is not None:
-            display_outputs.append(metadata)
         outputs = [*display_outputs, *fields.values(), doc_button, audio_button, reset]
         interactive = [*fields.values(), doc_button, audio_button, reset]
+
+        def check_readiness():
+            if runtime.phase == "starting":
+                return "مدل‌ها در حال آماده‌سازی هستند؛ لطفاً منتظر بمانید.", gr.update(), gr.update(), gr.update()
+            if runtime.ready:
+                return "مدل‌ها آماده‌اند.", gr.update(interactive=True), gr.update(interactive=True), gr.update(active=False)
+            return (
+                "آماده‌سازی مدل‌ها ناموفق بود. گزارش سرور را بررسی کنید.",
+                gr.update(interactive=False),
+                gr.update(interactive=False),
+                gr.update(active=False),
+            )
+
+        readiness_timer.tick(
+            check_readiness,
+            outputs=[readiness, doc_button, audio_button, readiness_timer],
+            queue=False,
+            api_visibility="private",
+        )
 
         def mark_processing():
             return ["در حال پردازش…", *[gr.update(interactive=False) for _ in interactive]]
@@ -121,7 +139,6 @@ def build_ui(runtime, process, *, gpu_callback=None):
                 f"{result.latency_ms:.0f}",
                 "\n".join(messages),
                 result.raw_text,
-                *([result.model_dump()] if metadata is not None else []),
                 *[gr.update(value=value, interactive=True) for value in combined.values()],
                 *[gr.update(interactive=True) for _ in range(3)],
             ]
@@ -136,19 +153,12 @@ def build_ui(runtime, process, *, gpu_callback=None):
                     "0",
                     "فقط یکی از فایل صوتی یا صدای ضبط‌شده را انتخاب کنید.",
                     "",
-                    *([None] if metadata is not None else []),
                     *[gr.update(interactive=True) for _ in interactive],
                 ]
             return run("audio", path or mic, values)
 
         def clear():
-            return ["", "", "", "", *([None] if metadata is not None else []), *["" for _ in fields]]
-
-        def restore_after_error():
-            return [
-                "خطای اجرای پردازش",
-                *[gr.update(interactive=True) for _ in interactive],
-            ]
+            return ["", "", "", "", *["" for _ in fields]]
 
         for button, callback, sources, name in (
             (doc_button, run_doc, [doc], "extract_document"),
@@ -160,22 +170,15 @@ def build_ui(runtime, process, *, gpu_callback=None):
                 queue=False,
                 api_visibility="private",
             ).then(
-                gpu_callback(callback) if gpu_callback else callback,
+                callback,
                 inputs=[*sources, *fields.values()],
                 outputs=outputs,
-                queue=gpu_callback is not None,
-                concurrency_id="contract-gpu",
+                queue=False,
+                concurrency_id="contract-processing",
                 concurrency_limit=1,
-                api_name=name if gpu_callback else None,
-                api_visibility="public" if gpu_callback else "private",
+                api_name=None,
+                api_visibility="private",
             )
-            if gpu_callback is not None:
-                event.failure(
-                    restore_after_error,
-                    outputs=[status, *interactive],
-                    queue=False,
-                    api_visibility="private",
-                )
         reset.click(clear, outputs=outputs[:-3], queue=False, api_visibility="private")
     return demo, [str(path) for path in samples.values()]
 
