@@ -94,11 +94,11 @@ Run each candidate in a fresh process with the same warmed disk cache. The JSON 
 
 ### Free CPU container
 
-`Dockerfile.cpu` runs the same FastAPI application and Persian Gradio form with Tesseract Persian OCR, INT8 Whisper Large-v3-Turbo, and Qwen2.5 1.5B Q4_K_M constrained to the contract schema by llama.cpp. It downloads roughly 2 GB of pinned weights at first startup. The container defaults to `CONTRACT_DEVICE=cpu`. Use a persistent Hugging Face model cache to reuse downloads between launches. Scan-derived amounts require review.
+The root `Dockerfile` runs the same FastAPI application and Persian Gradio form with Tesseract Persian OCR, INT8 Whisper Large-v3-Turbo, and Qwen2.5 1.5B Q4_K_M constrained to the contract schema by llama.cpp. It downloads roughly 2 GB of pinned weights at first startup. The container defaults to `CONTRACT_DEVICE=cpu` and listens on port `8080`. Use a persistent Hugging Face model cache to reuse downloads between launches. Scan-derived amounts require review.
 
 ```bash
-docker build -f Dockerfile.cpu -t contract-ai:cpu .
-docker run --name contract-ai --restart unless-stopped -p 7860:7860 \
+docker build -t contract-ai:cpu .
+docker run --name contract-ai --restart unless-stopped -p 7860:8080 \
   -v contract-ai-cpu-models:/home/user/.cache/huggingface contract-ai:cpu
 ```
 

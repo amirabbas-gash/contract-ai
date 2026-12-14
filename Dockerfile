@@ -25,8 +25,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd --create-home --uid 1000 user \
     && mkdir -p /home/user/.cache/huggingface/hub \
     && mkdir -p /home/user/gradio/vibe_edit_history \
-    && chown -R 1000:1000 /home/user \
-    && chmod -R u+rwX /home/user
+    && chown -R 1000:0 /home/user/.cache /home/user/gradio \
+    && chmod -R g=u /home/user/.cache /home/user/gradio
 
 WORKDIR /app
 
@@ -43,15 +43,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --chown=1000:1000 app app
 COPY --chown=1000:1000 benchmarks benchmarks
 
-USER 1000:1000
-
+# ParsPack assigns a runtime UID and runs it in group 0.
+USER 65532:0
 RUN tesseract --version \
     && tesseract --list-langs | grep -x fas \
     && test -w "$HF_HUB_CACHE" \
-    && test -w "$GRADIO_TEMP_DIR"
+    && test -w "$GRADIO_TEMP_DIR" \
+    && test -w "$GRADIO_TEMP_DIR/vibe_edit_history"
 
+USER 1000:1000
 RUN python -m benchmarks.dataset
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "id && ls -ld /home/user /home/user/.cache /home/user/gradio /tmp && printenv GRADIO_TEMP_DIR && uvicorn app.main:app --host 0.0.0.0 --port 8080"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
